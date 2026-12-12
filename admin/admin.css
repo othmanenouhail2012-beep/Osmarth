@@ -347,8 +347,16 @@ code {
 }
 
 .barre__titre {
-  display: none;
+  /* Visible à partir de la tablette ; masqué visuellement (mais lu) sur téléphone. */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
   color: rgba(255, 255, 255, 0.75);
+  font-size: 1rem;
   font-weight: 600;
 }
 
@@ -1168,7 +1176,11 @@ code {
 /* — Tablette (iPad portrait) — */
 @media (min-width: 700px) {
   .barre__titre {
-    display: inline;
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
   }
 
   .contenu {

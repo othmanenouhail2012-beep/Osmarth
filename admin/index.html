@@ -53,7 +53,7 @@
     <header class="barre">
       <div class="barre__marque">
         <p class="logo logo--clair" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M51.05 21A22 22 0 1 1 37.69 10.75"/></svg>smart</p>
-        <span class="barre__titre">Tableau de bord</span>
+        <h1 class="barre__titre">Tableau de bord</h1>
       </div>
       <p class="barre__maj" id="maj" aria-live="polite"></p>
       <div class="barre__actions">
@@ -64,7 +64,7 @@
       </div>
     </header>
 
-    <p class="bandeau-demo" id="bandeau-demo" hidden>
+    <p class="bandeau-demo" id="bandeau-demo" role="region" aria-label="Mode démonstration" hidden>
       <svg aria-hidden="true"><use href="#a-alerte"/></svg>
       <span><strong>Mode démonstration</strong> : commandes fictives, générées pour l'exemple. Rien n'est enregistré.</span>
       <button type="button" id="quitter-demo">Quitter</button>

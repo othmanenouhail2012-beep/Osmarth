@@ -4628,7 +4628,7 @@ html:not(.js) #quiz {
   padding: 10px 14px;
   border-radius: var(--r-sm);
   background: #e7f6ef;
-  color: var(--c-succes);
+  color: #126a4a;
   font-weight: 600;
 }
 

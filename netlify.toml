@@ -1,0 +1,31 @@
+# Configuration Netlify du site Osmart
+# Le site est fait de fichiers statiques : aucune étape de construction.
+
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  # Le catalogue est lu par la fonction « commandes » pour recalculer les totaux
+  included_files = ["js/catalogue.js"]
+
+# Le tableau de bord ne doit jamais apparaître dans les moteurs de recherche
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000"

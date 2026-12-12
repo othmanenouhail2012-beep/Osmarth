@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tableau de bord | Osmart</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a3052">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Osmart Admin">
+  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="admin.css">
+  <script src="../js/catalogue.js" defer></script>
+  <script src="admin.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="a-recharge" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="a-telecharger" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="a-sortie" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="a-recherche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="a-croix" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="a-tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="a-whatsapp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></symbol>
+    <symbol id="a-alerte" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="a-coche" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="a-maison" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  </svg>
+
+  <!-- ===== CONNEXION ===== -->
+  <main class="connexion" id="connexion">
+    <form class="connexion__carte" id="form-connexion" novalidate>
+      <p class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M51.05 21A22 22 0 1 1 37.69 10.75"/></svg>smart</p>
+      <h1>Tableau de bord</h1>
+      <p class="connexion__intro">Vos commandes et vos paniers abandonnés, en direct depuis le site.</p>
+      <label for="mdp">Mot de passe</label>
+      <input id="mdp" name="mdp" type="password" autocomplete="current-password" required aria-describedby="connexion-erreur">
+      <label class="case"><input type="checkbox" id="se-souvenir"> Rester connecté sur cet appareil</label>
+      <p class="connexion__erreur" id="connexion-erreur" role="alert"></p>
+      <button class="bouton bouton--primaire" type="submit">Se connecter</button>
+      <button class="bouton bouton--discret" type="button" id="bouton-demo">Voir la démonstration (données fictives)</button>
+      <p class="connexion__aide">Le mot de passe se règle dans Netlify, variable <code>OSMART_ADMIN_PASSWORD</code> (voir le fichier README).</p>
+    </form>
+  </main>
+
+  <!-- ===== APPLICATION ===== -->
+  <div class="app" id="app" hidden>
+    <header class="barre">
+      <div class="barre__marque">
+        <p class="logo logo--clair" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M51.05 21A22 22 0 1 1 37.69 10.75"/></svg>smart</p>
+        <span class="barre__titre">Tableau de bord</span>
+      </div>
+      <p class="barre__maj" id="maj" aria-live="polite"></p>
+      <div class="barre__actions">
+        <button class="bouton-ico" type="button" id="bouton-actualiser" aria-label="Actualiser"><svg aria-hidden="true"><use href="#a-recharge"/></svg></button>
+        <button class="bouton-ico" type="button" id="bouton-csv" aria-label="Exporter la liste en CSV (Excel)"><svg aria-hidden="true"><use href="#a-telecharger"/></svg></button>
+        <a class="bouton-ico" href="../index.html" target="_blank" rel="noopener" aria-label="Ouvrir le site"><svg aria-hidden="true"><use href="#a-maison"/></svg></a>
+        <button class="bouton-ico" type="button" id="bouton-sortie" aria-label="Se déconnecter"><svg aria-hidden="true"><use href="#a-sortie"/></svg></button>
+      </div>
+    </header>
+
+    <p class="bandeau-demo" id="bandeau-demo" hidden>
+      <svg aria-hidden="true"><use href="#a-alerte"/></svg>
+      <span><strong>Mode démonstration</strong> : commandes fictives, générées pour l'exemple. Rien n'est enregistré.</span>
+      <button type="button" id="quitter-demo">Quitter</button>
+    </p>
+
+    <main class="contenu" id="contenu">
+      <div class="filtres" role="group" aria-label="Période affichée">
+        <button type="button" class="filtre" data-periode="1" aria-pressed="false">Aujourd'hui</button>
+        <button type="button" class="filtre" data-periode="7" aria-pressed="false">7 jours</button>
+        <button type="button" class="filtre" data-periode="30" aria-pressed="true">30 jours</button>
+        <button type="button" class="filtre" data-periode="90" aria-pressed="false">90 jours</button>
+        <button type="button" class="filtre" data-periode="tout" aria-pressed="false">Tout</button>
+      </div>
+
+      <section class="kpis" id="kpis" aria-label="Indicateurs de la période"></section>
+
+      <div class="graphes">
+        <section class="carte carte--jours" aria-labelledby="titre-jours">
+          <div class="carte__entete">
+            <h2 id="titre-jours">Commandes par jour</h2>
+            <ul class="legende" aria-label="Légende">
+              <li><span class="legende__cle legende__cle--validees" aria-hidden="true"></span>Commandes validées</li>
+              <li><span class="legende__cle legende__cle--abandons" aria-hidden="true"></span>Paniers abandonnés</li>
+            </ul>
+          </div>
+          <div class="graphe" id="graphe-jours"></div>
+          <details class="vue-tableau">
+            <summary>Voir les données en tableau</summary>
+            <div id="tableau-jours"></div>
+          </details>
+        </section>
+        <section class="carte" aria-labelledby="titre-produits">
+          <div class="carte__entete"><h2 id="titre-produits">Produits les plus vendus</h2><p class="carte__sous-titre">Chiffre d'affaires, commandes validées</p></div>
+          <div id="top-produits"></div>
+        </section>
+        <section class="carte" aria-labelledby="titre-villes">
+          <div class="carte__entete"><h2 id="titre-villes">Villes</h2><p class="carte__sous-titre">Nombre de commandes validées</p></div>
+          <div id="top-villes"></div>
+        </section>
+      </div>
+
+      <section class="carte carte--liste" aria-labelledby="titre-liste">
+        <div class="carte__entete carte__entete--liste">
+          <h2 id="titre-liste">Commandes</h2>
+          <div class="recherche">
+            <svg aria-hidden="true"><use href="#a-recherche"/></svg>
+            <label class="sr-only" for="recherche">Rechercher une commande</label>
+            <input id="recherche" type="search" placeholder="Nom, téléphone, ville, n° de commande…" autocomplete="off">
+          </div>
+        </div>
+        <div class="onglets" id="onglets" role="group" aria-label="Filtrer par statut"></div>
+        <div id="liste"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ===== DÉTAIL D'UNE COMMANDE ===== -->
+  <dialog class="detail" id="detail" aria-labelledby="detail-titre"></dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

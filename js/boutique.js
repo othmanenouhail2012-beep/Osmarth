@@ -417,12 +417,29 @@
       }
       // « Tout » sans recherche : rayons par catégorie ; sinon une seule grille
       if (etat.cat === "tout" && !q && etat.tri === "populaires") {
-        resultats.innerHTML = CAT.categories.map(function (c) {
+        // Les petits rayons qui se suivent partagent une même ligne sur grand écran
+        var blocs = [];
+        CAT.categories.forEach(function (c) {
           var items = liste.filter(function (p) { return p.categorie === c.id; });
-          if (!items.length) return "";
-          return '<section class="rayon" aria-labelledby="rayon-' + c.id + '">' +
+          if (!items.length) return;
+          var dernier = blocs[blocs.length - 1];
+          if (items.length <= 2 && dernier && dernier.petit && dernier.n + items.length <= 4) {
+            dernier.rayons.push({ c: c, items: items });
+            dernier.n += items.length;
+          } else {
+            blocs.push({ petit: items.length <= 2, n: items.length, rayons: [{ c: c, items: items }] });
+          }
+        });
+        var rayon = function (r) {
+          var c = r.c, items = r.items;
+          return '<section class="rayon" style="--n:' + items.length + '" aria-labelledby="rayon-' + c.id + '">' +
             '<div class="rayon__entete"><h3 id="rayon-' + c.id + '">' + echapper(c.nom) + ' <span class="rayon__nombre">' + items.length + '<span class="sr-only"> produits</span></span></h3><p>' + echapper(c.accroche || "") + "</p></div>" +
             '<div class="grille-boutique">' + items.map(function (p) { return carte(p, "h4"); }).join("") + "</div></section>";
+        };
+        resultats.innerHTML = blocs.map(function (b) {
+          if (b.rayons.length === 1) return rayon(b.rayons[0]);
+          var colonnes = b.rayons.map(function (r) { return r.items.length + "fr"; }).join(" ");
+          return '<div class="rayons-ligne" style="--colonnes:' + colonnes + '">' + b.rayons.map(rayon).join("") + "</div>";
         }).join("");
       } else {
         resultats.innerHTML = '<div class="grille-boutique">' + trier(liste).map(function (p) { return carte(p, "h3"); }).join("") + "</div>";
@@ -527,10 +544,10 @@
       '<li><svg class="ico" aria-hidden="true"><use href="#i-billets"/></svg>Paiement à la livraison</li>' +
       '<li><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg>Conseils et suivi sur WhatsApp</li></ul>' +
       "</div></div>" +
-      '<div class="fiche__details">' +
+      '<div class="fiche__details' + (contenuPack ? " fiche__details--pack" : "") + '">' +
       '<section class="fiche__bloc" aria-labelledby="fiche-description"><h2 id="fiche-description">Description</h2><p>' + echapper(p.description) + "</p></section>" +
       contenuPack +
-      (p.specs && p.specs.length ? '<section class="fiche__bloc" aria-labelledby="fiche-specs"><h2 id="fiche-specs">Caractéristiques</h2><dl class="liste-specs">' +
+      (p.specs && p.specs.length ? '<section class="fiche__bloc" aria-labelledby="fiche-specs"><h2 id="fiche-specs">Caractéristiques</h2><dl class="fiche-specs">' +
         p.specs.map(function (s) { return "<div><dt>" + echapper(s[0]) + "</dt><dd>" + echapper(s[1]) + "</dd></div>"; }).join("") +
         '</dl><p class="note-exemple note-exemple--bloc">Valeurs d\'exemple, à confirmer avec votre fournisseur.</p></section>' : "") +
       "</div>" +
@@ -637,7 +654,8 @@
         '<h3 class="quiz__titre-resultat" tabindex="-1">Notre conseil pour vous</h3>' +
         '<p class="quiz__pourquoi">Pour un foyer de ' + LIBELLES[foyer] + " qui veut surtout " + LIBELLES[priorite] + ", " + LIBELLES[budget] + ".</p>" +
         (r.remarque ? '<p class="quiz__remarque">' + echapper(r.remarque) + "</p>" : "") +
-        '<div class="quiz__produits">' + carte(r.principal, "h4") + (r.complement ? carte(r.complement, "h4") : "") + "</div>" +
+        '<div class="quiz__produits"><div><p class="quiz__role">Notre choix</p>' + carte(r.principal, "h4") + "</div>" +
+        (r.complement ? '<div><p class="quiz__role">En complément</p>' + carte(r.complement, "h4") + "</div>" : "") + "</div>" +
         '<div class="quiz__actions">' +
         '<button type="button" class="btn btn--primaire" data-ajouter="' + duo + '">' +
         (r.complement ? "Ajouter les deux au panier · " + prix(total) : "Ajouter au panier · " + prix(total)) + "</button>" +

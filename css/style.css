@@ -3641,6 +3641,24 @@ html:not(.js) #quiz {
   margin: 16px 0 18px;
 }
 
+.quiz__produits > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.quiz__produits .produit {
+  flex: 1;
+}
+
+.quiz__role {
+  margin: 0 0 6px;
+  color: var(--c-bleu);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
 .quiz__actions {
   display: flex;
   flex-wrap: wrap;
@@ -3808,7 +3826,10 @@ html:not(.js) #quiz {
 }
 
 /* — Rayons et grille de produits — */
-.rayon + .rayon {
+.rayon + .rayon,
+.rayon + .rayons-ligne,
+.rayons-ligne + .rayon,
+.rayons-ligne .rayon + .rayon {
   margin-top: 46px;
 }
 
@@ -4534,12 +4555,12 @@ html:not(.js) #quiz {
   margin-bottom: 0;
 }
 
-.liste-specs {
+.fiche-specs {
   display: grid;
   margin: 0;
 }
 
-.liste-specs div {
+.fiche-specs div {
   display: grid;
   grid-template-columns: minmax(110px, 40%) 1fr;
   gap: 12px;
@@ -4547,11 +4568,11 @@ html:not(.js) #quiz {
   border-bottom: 1px solid var(--c-bordure);
 }
 
-.liste-specs dt {
+.fiche-specs dt {
   color: var(--c-texte-doux);
 }
 
-.liste-specs dd {
+.fiche-specs dd {
   margin: 0;
   font-weight: 600;
   color: var(--c-nuit);
@@ -4935,7 +4956,7 @@ html:not(.js) #quiz {
     align-items: start;
   }
 
-  .fiche__details > :first-child {
+  .fiche__details--pack > :first-child {
     grid-column: 1 / -1;
   }
 
@@ -4949,6 +4970,36 @@ html:not(.js) #quiz {
   .grille-boutique {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 20px;
+  }
+
+  /* Petits rayons côte à côte (ex. Robinet + Douche + Nomade) */
+  .rayons-ligne {
+    display: grid;
+    grid-template-columns: var(--colonnes);
+    gap: 20px;
+    margin-top: 46px;
+  }
+
+  .rayons-ligne .rayon,
+  .rayons-ligne .rayon + .rayon {
+    margin-top: 0;
+  }
+
+  /* Les cartes des rayons voisins restent alignées malgré des accroches de longueurs différentes */
+  @supports (grid-template-rows: subgrid) {
+    .rayons-ligne {
+      grid-template-rows: auto auto;
+    }
+
+    .rayons-ligne .rayon {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+    }
+  }
+
+  .rayons-ligne .grille-boutique {
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
   }
 
   .quiz__produits {

@@ -5035,6 +5035,618 @@ html:not(.js) #quiz {
 }
 
 /* =========================================================================
+   11 bis. COMPTE CLIENT, SUIVI DE COMMANDE, POSITION GPS
+   ========================================================================= */
+
+/* — Icône du compte dans l'en-tête — */
+.entete__compte {
+  text-decoration: none;
+}
+
+.entete__compte-initiale {
+  font-family: var(--f-titre);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.entete__compte.est-connecte {
+  border-color: transparent;
+  background: var(--d-eau);
+  color: var(--c-blanc);
+}
+
+.entete__compte.est-connecte .ico {
+  display: none;
+}
+
+/* — Champ mot de passe avec bouton « œil » — */
+.champ-mdp {
+  position: relative;
+}
+
+.champ-mdp input {
+  width: 100%;
+  padding-right: 56px !important;
+}
+
+.champ-mdp__voir {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--c-texte-doux);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.champ-mdp__voir .ico {
+  width: 22px;
+  height: 22px;
+}
+
+.champ-mdp__voir[aria-pressed="true"] {
+  color: var(--c-bleu);
+}
+
+/* — Bandeau « connecté » sur la page Commander — */
+.compte-bandeau {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: -8px 0 22px;
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  background: var(--c-glace);
+  color: var(--c-texte);
+  font-size: 0.95rem;
+}
+
+.compte-bandeau .ico {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--c-bleu);
+}
+
+.compte-bandeau p {
+  margin: 0;
+}
+
+.compte-bandeau a,
+.compte-bandeau__lien {
+  color: var(--c-bleu);
+  font-weight: 700;
+}
+
+.compte-bandeau__lien {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* — Position GPS — */
+.position-gps {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1.5px dashed rgba(19, 107, 146, 0.35);
+  border-radius: var(--r-md);
+  background: var(--c-blanc);
+}
+
+.position-gps__bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1.5px solid var(--c-bleu);
+  border-radius: var(--r-full);
+  background: var(--c-blanc);
+  color: var(--c-bleu);
+  font-family: var(--f-titre);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--t-rapide) var(--ease), color var(--t-rapide) var(--ease);
+}
+
+.position-gps__bouton .ico {
+  width: 20px;
+  height: 20px;
+}
+
+.position-gps__bouton:hover {
+  background: var(--c-glace);
+}
+
+.position-gps__bouton.est-ok {
+  border-color: var(--c-succes);
+  background: #e7f6ef;
+  color: #126a4a;
+}
+
+.position-gps__bouton:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.position-gps__etat {
+  margin: 0;
+  color: var(--c-texte-doux);
+  font-size: 0.9rem;
+}
+
+.position-gps__etat.est-ok {
+  color: #126a4a;
+}
+
+.position-gps__etat.est-ok a {
+  color: inherit;
+  font-weight: 700;
+}
+
+.position-gps__etat.est-erreur {
+  color: var(--c-erreur);
+}
+
+/* — Après la commande : suivre / créer son compte — */
+.confirmation__compte {
+  display: grid;
+  gap: 10px;
+  margin: 6px 0 4px;
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--c-glace);
+  text-align: left;
+}
+
+.confirmation__compte .btn {
+  justify-content: center;
+}
+
+.confirmation__compte-ok {
+  margin: 0;
+  color: #126a4a;
+  font-weight: 700;
+}
+
+.confirmation__form {
+  display: grid;
+  gap: 10px;
+}
+
+.confirmation__form p {
+  margin: 0;
+}
+
+.confirmation__compte-titre strong {
+  font-family: var(--f-titre);
+  font-size: 1.1rem;
+  color: var(--c-nuit);
+}
+
+.confirmation__form input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid #c9dce4;
+  border-radius: 14px;
+  background: var(--c-blanc);
+  font-size: 1rem;
+}
+
+/* — Page « Mon compte » — */
+.compte-acces[hidden],
+.compte-espace[hidden],
+.compte-bandeau[hidden],
+.compte__chargement[hidden],
+.position-gps__bouton[hidden] {
+  display: none;
+}
+
+.compte__chargement {
+  padding: 40px 0;
+  color: var(--c-texte-doux);
+  text-align: center;
+}
+
+.compte__erreur {
+  min-height: 1.4em;
+  margin: 12px 0;
+  color: var(--c-erreur);
+  font-weight: 600;
+}
+
+.compte__aide {
+  margin: 12px 0 0;
+  color: var(--c-texte-doux);
+  font-size: 0.9rem;
+}
+
+.compte__aide a {
+  color: var(--c-bleu);
+  font-weight: 700;
+}
+
+.compte-acces {
+  display: grid;
+  gap: 28px;
+  align-items: start;
+}
+
+.onglets-compte {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 24px;
+  padding: 4px;
+  border-radius: var(--r-full);
+  background: var(--c-glace);
+}
+
+.onglets-compte button {
+  min-height: 46px;
+  border: 0;
+  border-radius: var(--r-full);
+  background: none;
+  color: var(--c-texte-doux);
+  font-family: var(--f-titre);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.onglets-compte button[aria-selected="true"] {
+  background: var(--c-blanc);
+  color: var(--c-nuit);
+  box-shadow: var(--ombre-douce);
+}
+
+.compte-acces__atouts {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.compte-acces__atouts li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  border-radius: var(--r-md);
+  background: var(--c-blanc);
+  box-shadow: var(--ombre-carte);
+}
+
+.compte-acces__atouts .ico {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--c-bleu);
+}
+
+.compte-acces__atouts strong {
+  display: block;
+  margin-bottom: 2px;
+  font-family: var(--f-titre);
+  color: var(--c-nuit);
+}
+
+.compte-acces__atouts span {
+  color: var(--c-texte-doux);
+}
+
+.compte-espace {
+  display: grid;
+  gap: 28px;
+}
+
+.compte-espace__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.compte-bloc {
+  padding: 24px 18px;
+  border-radius: var(--r-lg);
+  background: var(--c-blanc);
+  box-shadow: var(--ombre-carte);
+}
+
+.compte-bloc h2 {
+  margin: 0 0 18px;
+  font-size: 1.45rem;
+}
+
+.compte-bloc__entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+.compte-bloc__maj {
+  margin: 0 0 18px;
+  color: var(--c-texte-doux);
+  font-size: 0.85rem;
+}
+
+.compte-commandes {
+  display: grid;
+  gap: 16px;
+}
+
+.compte-vide {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  color: var(--c-texte-doux);
+}
+
+.compte-vide p {
+  margin: 0;
+}
+
+.compte-appli {
+  padding: 20px;
+  border-radius: var(--r-md);
+  background: var(--c-glace);
+}
+
+.compte-appli h2 {
+  margin: 0 0 6px;
+  font-size: 1.15rem;
+}
+
+.compte-appli p {
+  margin: 0;
+  color: var(--c-texte-doux);
+}
+
+/* — Carte de suivi d'une commande — */
+.suivi {
+  padding: 18px;
+  border: 1.5px solid var(--c-bordure);
+  border-radius: var(--r-md);
+}
+
+.suivi__entete {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.suivi__entete h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.suivi__entete p {
+  margin: 2px 0 0;
+  color: var(--c-texte-doux);
+  font-size: 0.9rem;
+}
+
+.suivi__entete .suivi__total {
+  margin: 0;
+  font-family: var(--f-titre);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--c-nuit);
+  white-space: nowrap;
+}
+
+.suivi__etapes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 20px 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.suivi__etapes li {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+/* Trait qui relie les étapes */
+.suivi__etapes li::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--c-brume);
+}
+
+.suivi__etapes li:first-child::before {
+  display: none;
+}
+
+.suivi__etapes li.est-fait::before {
+  background: var(--c-bleu);
+}
+
+.suivi__puce {
+  position: relative;
+  z-index: 1;
+  width: 19px;
+  height: 19px;
+  border: 3px solid var(--c-brume);
+  border-radius: 50%;
+  background: var(--c-blanc);
+}
+
+.est-fait .suivi__puce {
+  border-color: var(--c-bleu);
+  background: var(--c-bleu);
+}
+
+.est-actuel .suivi__puce {
+  box-shadow: 0 0 0 5px rgba(74, 176, 192, 0.3);
+}
+
+.suivi__libelle {
+  color: var(--c-texte-doux);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.est-fait .suivi__libelle {
+  color: var(--c-nuit);
+}
+
+.suivi__quand {
+  color: var(--c-texte-doux);
+  font-size: 0.72rem;
+}
+
+.suivi__livreur {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: var(--r-sm);
+  background: #e7f6ef;
+  color: #0f4e37;
+}
+
+.suivi__livreur > .ico {
+  width: 26px;
+  height: 26px;
+  flex: none;
+}
+
+.suivi__livreur p {
+  flex: 1 1 200px;
+  margin: 0;
+}
+
+.suivi__info {
+  margin: 14px 0 0;
+  color: var(--c-texte-doux);
+  font-size: 0.92rem;
+}
+
+.suivi__annulee {
+  margin: 14px 0 0;
+  color: var(--c-erreur);
+  font-weight: 600;
+}
+
+.suivi--annulee {
+  opacity: 0.8;
+}
+
+.suivi__detail {
+  margin-top: 12px;
+}
+
+.suivi__detail summary {
+  color: var(--c-bleu);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.suivi__detail ul {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suivi__detail li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.92rem;
+}
+
+.suivi__adresse {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin: 10px 0 0;
+  color: var(--c-texte-doux);
+  font-size: 0.9rem;
+}
+
+.suivi__adresse .ico {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+@media (max-width: 400px) {
+  /* Petit téléphone : l'icône du compte reste, « Commander » laisse la place */
+  .entete__compte + .entete__panier + .entete__commander {
+    display: none;
+  }
+}
+
+@media (min-width: 700px) {
+  .compte-bloc {
+    padding: 30px;
+  }
+}
+
+@media (min-width: 960px) {
+  .compte-acces {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .compte-espace {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .compte-espace__actions {
+    grid-column: 1 / -1;
+  }
+
+  .compte-espace > .compte-bloc:first-of-type {
+    grid-column: 1;
+    grid-row: span 2;
+  }
+
+  .compte-appli {
+    grid-column: 2;
+  }
+
+  .compte-infos .champs-ligne {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================================
    12. ANIMATIONS & PRÉFÉRENCES D'ACCESSIBILITÉ
    ========================================================================= */
 

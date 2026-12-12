@@ -3,78 +3,31 @@
    --------------------------------------------------------------------------
    POST   /api/commandes           public : enregistre un panier en cours
                                    (« brouillon ») ou une commande validée
-                                   (« nouvelle »)
+                                   (« nouvelle »). Si le client est connecté
+                                   (champ « compte »), la commande rejoint
+                                   son compte. À chaque nouvelle commande,
+                                   les livreurs reçoivent une notification.
    GET    /api/commandes           tableau de bord : liste des commandes
    PATCH  /api/commandes/:ref      tableau de bord : statut et note
    DELETE /api/commandes/:ref      tableau de bord : suppression
 
    Le tableau de bord s'identifie avec l'en-tête
-   « Authorization: Bearer <mot de passe> ». Le mot de passe se règle dans
-   Netlify : Site configuration › Environment variables ›
-   OSMART_ADMIN_PASSWORD. Il n'est jamais écrit dans le code.
-
-   Le tableau de bord est un SITE SÉPARÉ. Son adresse doit figurer dans la
-   variable OSMART_TABLEAU_ORIGINE (ex. https://osmart-tableau-de-bord.netlify.app ;
-   plusieurs adresses séparées par des virgules) : seules ces adresses ont
-   le droit de lire les commandes depuis un navigateur.
-
+   « Authorization: Bearer <mot de passe> » (variable OSMART_ADMIN_PASSWORD).
    Les prix et les totaux sont recalculés ici à partir de js/catalogue.js :
    un visiteur ne peut pas modifier le prix de sa commande.
    ========================================================================== */
-import { getStore } from "@netlify/blobs";
-import { createHash, timingSafeEqual } from "node:crypto";
 import catalogue from "../../js/catalogue.js";
+import {
+  REF, avecCors, empreinte, indexer, json, lireJeton, lireJson, magasin,
+  normaliserTelephone, refusAdmin, texte,
+} from "../lib/osmart.mjs";
+import { messageNouvelleCommande, notifierLivreurs } from "../lib/notifications.mjs";
 
 const STATUTS = ["brouillon", "nouvelle", "confirmee", "expediee", "livree", "annulee"];
 const STATUTS_ADMIN = STATUTS.filter((s) => s !== "brouillon");
-const REF = /^OSM-[2-9A-HJ-NP-Z]{6}$/;
 const JETON = /^[a-f0-9]{32}$/;
-const TELEPHONE = /^(?:\+212|00212|0)[5-8]\d{8}$/;
-const TAILLE_MAX = 16 * 1024;
 const LIGNES_MAX = 30;
 const QUANTITE_MAX = 20;
-
-/* Adresses du tableau de bord autorisées à appeler l'API (CORS) */
-function origineAutorisee(req) {
-  const origine = req.headers.get("origin");
-  if (!origine) return null;
-  const liste = String(process.env.OSMART_TABLEAU_ORIGINE || "")
-    .split(",")
-    .map((o) => o.trim().replace(/\/+$/, ""))
-    .filter(Boolean);
-  return liste.includes(origine) ? origine : null;
-}
-
-function entetesCors(req) {
-  const origine = origineAutorisee(req);
-  if (!origine) return { Vary: "Origin" };
-  return {
-    "Access-Control-Allow-Origin": origine,
-    "Access-Control-Allow-Methods": "GET, PATCH, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "Authorization, Content-Type",
-    "Access-Control-Max-Age": "600",
-    Vary: "Origin",
-  };
-}
-
-const json = (donnees, statut = 200) =>
-  new Response(JSON.stringify(donnees), {
-    status: statut,
-    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
-  });
-
-const empreinte = (texte) => createHash("sha256").update(String(texte)).digest();
-
-/* Comparaison en temps constant du mot de passe */
-function estAdmin(req) {
-  const attendu = process.env.OSMART_ADMIN_PASSWORD;
-  if (!attendu) return null; // pas configuré
-  const entete = req.headers.get("authorization") || "";
-  const fourni = entete.startsWith("Bearer ") ? entete.slice(7) : "";
-  return fourni.length > 0 && timingSafeEqual(empreinte(fourni), empreinte(attendu));
-}
-
-const texte = (v, max) => String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 
 /* Garde seulement les produits connus et recalcule les prix */
 function lignesValides(brutes) {
@@ -101,24 +54,39 @@ function clientValide(c, exigerTout) {
     adresse: texte(c.adresse, 200),
     remarque: texte(c.remarque, 500),
   };
-  const tel = client.telephone.replace(/[\s.\-()]/g, "");
-  if (client.nom.length < 2 || !TELEPHONE.test(tel)) return null;
+  if (client.nom.length < 2 || !normaliserTelephone(client.telephone)) return null;
   if (exigerTout && (client.ville.length < 2 || client.adresse.length < 6)) return null;
   return client;
+}
+
+/* Position GPS partagée par le client pour le livreur */
+function positionValide(p) {
+  if (!p || typeof p !== "object") return null;
+  const lat = Number(p.lat);
+  const lng = Number(p.lng);
+  const precision = Math.round(Number(p.precision) || 0);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) return null;
+  return { lat: Math.round(lat * 1e6) / 1e6, lng: Math.round(lng * 1e6) / 1e6, precision: Math.min(Math.max(precision, 0), 100000) };
 }
 
 /* Ce que le tableau de bord reçoit (sans l'empreinte du jeton) */
 const publique = ({ jeton, ...commande }) => commande;
 
-async function enregistrer(req, store) {
-  const brut = await req.text();
-  if (brut.length > TAILLE_MAX) return json({ ok: false, erreur: "Requête trop volumineuse." }, 413);
-  let d;
-  try {
-    d = JSON.parse(brut);
-  } catch {
-    return json({ ok: false, erreur: "Format invalide." }, 400);
-  }
+/* Ajoute la commande à la liste du compte client */
+async function rattacherAuCompte(clientId, ref) {
+  const clients = magasin("clients");
+  const fiche = await clients.get(clientId, { type: "json" });
+  if (!fiche) return;
+  fiche.commandes = fiche.commandes || [];
+  if (fiche.commandes.includes(ref)) return;
+  fiche.commandes.unshift(ref);
+  fiche.commandes = fiche.commandes.slice(0, 200);
+  await clients.setJSON(clientId, fiche);
+}
+
+async function enregistrer(req, store, context) {
+  const d = await lireJson(req);
+  if (!d) return json({ ok: false, erreur: "Format invalide ou requête trop volumineuse." }, 400);
   // Piège à robots : on répond « ok » sans rien enregistrer
   if (d.site_web) return json({ ok: true });
 
@@ -134,12 +102,18 @@ async function enregistrer(req, store) {
   // Une commande déjà validée n'est jamais ramenée à l'état de brouillon
   if (existante && existante.statut !== "brouillon") return json({ ok: true, ref: d.ref, statut: existante.statut });
 
+  // Client connecté : la commande rejoint son compte
+  const session = d.compte ? lireJeton(String(d.compte), "c") : null;
+  const clientId = (existante && existante.clientId) || (session && session.s) || null;
+
   const maintenant = new Date().toISOString();
   const commande = {
     ref: d.ref,
     jeton,
     statut,
     client,
+    clientId,
+    position: positionValide(d.position) || (existante && existante.position) || null,
     lignes,
     total: lignes.reduce((s, l) => s + l.sousTotal, 0),
     articles: lignes.reduce((s, l) => s + l.q, 0),
@@ -152,6 +126,15 @@ async function enregistrer(req, store) {
     historique: [...((existante && existante.historique) || []), ...(existante && existante.statut === statut ? [] : [{ statut, le: maintenant }])],
   };
   await store.setJSON(d.ref, commande);
+
+  if (statut === "nouvelle") {
+    await indexer(commande);
+    if (clientId) await rattacherAuCompte(clientId, d.ref);
+    // Les livreurs sont prévenus sans faire attendre le client
+    const envoi = notifierLivreurs(messageNouvelleCommande(commande)).catch((e) => console.error(e));
+    if (context && typeof context.waitUntil === "function") context.waitUntil(envoi);
+    else await envoi;
+  }
   return json({ ok: true, ref: d.ref, statut });
 }
 
@@ -170,55 +153,48 @@ async function lister(store) {
 async function modifier(req, store, ref) {
   const existante = await store.get(ref, { type: "json" });
   if (!existante) return json({ ok: false, erreur: "Commande introuvable." }, 404);
-  let d;
-  try {
-    d = JSON.parse((await req.text()).slice(0, TAILLE_MAX));
-  } catch {
-    return json({ ok: false, erreur: "Format invalide." }, 400);
-  }
+  const d = await lireJson(req);
+  if (!d) return json({ ok: false, erreur: "Format invalide." }, 400);
   const maintenant = new Date().toISOString();
   if (d.statut !== undefined) {
     if (!STATUTS_ADMIN.includes(d.statut)) return json({ ok: false, erreur: "Statut inconnu." }, 400);
     if (d.statut !== existante.statut) {
       existante.historique = [...(existante.historique || []), { statut: d.statut, le: maintenant, par: "admin" }];
       if (existante.statut === "brouillon" && !existante.valideeLe) existante.valideeLe = maintenant;
+      if (d.statut === "livree") existante.livreeLe = maintenant;
+      // Revenue avant la livraison : le livreur n'en est plus chargé
+      if (["nouvelle", "confirmee", "annulee"].includes(d.statut)) existante.livreur = null;
       existante.statut = d.statut;
     }
   }
   if (d.note !== undefined) existante.note = texte(d.note, 1000);
   existante.majLe = maintenant;
   await store.setJSON(ref, existante);
+  await indexer(existante);
   return json({ ok: true, commande: publique(existante) });
 }
 
-export default async (req, context) => {
-  const cors = entetesCors(req);
-  // Pré-vérification du navigateur avant un appel du tableau de bord
-  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
-  const reponse = await traiter(req, context);
-  for (const [cle, valeur] of Object.entries(cors)) reponse.headers.set(cle, valeur);
-  return reponse;
-};
-
 async function traiter(req, context) {
-  const store = getStore({ name: "commandes", consistency: "strong" });
+  const store = magasin("commandes");
   const ref = context.params && context.params.ref;
 
-  if (req.method === "POST" && !ref) return enregistrer(req, store);
+  if (req.method === "POST" && !ref) return enregistrer(req, store, context);
 
-  const admin = estAdmin(req);
-  if (admin === null) return json({ ok: false, erreur: "Mot de passe non configuré : ajoutez la variable OSMART_ADMIN_PASSWORD dans Netlify." }, 503);
-  if (!admin) return json({ ok: false, erreur: "Mot de passe incorrect." }, 401);
+  const refus = refusAdmin(req);
+  if (refus) return refus;
 
   if (req.method === "GET" && !ref) return lister(store);
   if (ref && !REF.test(ref)) return json({ ok: false, erreur: "Référence invalide." }, 400);
   if (req.method === "PATCH" && ref) return modifier(req, store, ref);
   if (req.method === "DELETE" && ref) {
     await store.delete(ref);
+    await magasin("commandes-actives").delete(ref);
     return json({ ok: true });
   }
   return json({ ok: false, erreur: "Méthode non prise en charge." }, 405);
 }
+
+export default avecCors(traiter);
 
 export const config = {
   path: ["/api/commandes", "/api/commandes/:ref"],

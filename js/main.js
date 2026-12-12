@@ -47,6 +47,7 @@
   // Catalogue (js/catalogue.js) et panier (js/boutique.js)
   var CAT = window.OsmartCatalogue;
   var PANIER = window.OsmartPanier;
+  var COMPTE = window.OsmartCompte || null;
 
 
   /* ========================================================================
@@ -518,6 +519,9 @@
         lignes: PANIER.contenu(),
         site_web: v("site_web"),
         page: window.location.pathname,
+        // Compte client (js/compte.js) : la commande rejoint le compte ; position GPS pour le livreur
+        compte: COMPTE ? COMPTE.jeton() : null,
+        position: COMPTE ? COMPTE.position() : null,
       };
     };
 
@@ -531,7 +535,7 @@
       minuterie = null;
       if (form.dataset.envoye || !brouillonPret()) return;
       var d = donnees("brouillon");
-      var empreinte = JSON.stringify([d.client, d.lignes]);
+      var empreinte = JSON.stringify([d.client, d.lignes, d.position]);
       if (empreinte === dernierEnvoi) return;
       dernierEnvoi = empreinte;
       envoyer(d, balise);
@@ -652,6 +656,8 @@
         '<a class="btn btn--secondaire btn--bloc" href="produits.html">Continuer mes achats</a>';
       form.hidden = true;
       form.parentNode.insertBefore(bloc, form);
+      // Suivre la commande, ou créer son compte en un mot de passe
+      if (COMPTE) COMPTE.apresCommande(bloc, d);
       bloc.focus();
       bloc.scrollIntoView({ block: "start", behavior: reduitAnimations ? "auto" : "smooth" });
       return bloc;

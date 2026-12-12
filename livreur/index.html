@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Osmart Livreur</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a3052">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Livreur">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="livreur.css">
+  <script src="config.js" defer></script>
+  <script src="livreur.js" defer></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="l-carte" viewBox="0 0 24 24"><path d="M14.1 5.1 9.9 3 3.6 6.2a1 1 0 0 0-.6.9v13.3a.5.5 0 0 0 .7.4L9.9 18l4.2 2.1 6.3-3.2a1 1 0 0 0 .6-.9V2.7a.5.5 0 0 0-.7-.4Z"/><path d="M9.9 3v15M14.1 5.1v15"/></symbol>
+    <symbol id="l-navigation" viewBox="0 0 24 24"><path d="m3 11 19-9-9 19-2-8-8-2Z"/></symbol>
+    <symbol id="l-tel" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="l-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></symbol>
+    <symbol id="l-coche" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="l-cloche" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="l-recharge" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="l-sortie" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="l-position" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="l-colis" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></symbol>
+    <symbol id="l-oeil" viewBox="0 0 24 24"><path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  </svg>
+
+  <!-- ===== CONNEXION ===== -->
+  <main class="connexion" id="connexion">
+    <form class="connexion__carte" id="form-connexion" novalidate>
+      <p class="logo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M51.05 21A22 22 0 1 1 37.69 10.75"/></svg>smart</p>
+      <h1>Espace livreur</h1>
+      <p class="connexion__intro">Entrez votre numéro et le code à 6 chiffres reçu d'Osmart.</p>
+      <label for="telephone">Votre téléphone</label>
+      <input id="telephone" name="telephone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="06 12 34 56 78">
+      <label for="code">Code livreur</label>
+      <div class="champ-mdp">
+        <input id="code" name="code" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required placeholder="••••••">
+        <button type="button" class="champ-mdp__voir" id="voir-code" aria-pressed="false" aria-label="Afficher le code"><svg aria-hidden="true"><use href="#l-oeil"/></svg></button>
+      </div>
+      <p class="connexion__erreur" id="connexion-erreur" role="alert"></p>
+      <button class="bouton bouton--principal" type="submit">Me connecter</button>
+      <p class="connexion__aide">Pas de code&nbsp;? Demandez-le au responsable Osmart.</p>
+    </form>
+  </main>
+
+  <!-- ===== APPLICATION ===== -->
+  <div class="app" id="app" hidden>
+    <header class="barre">
+      <div class="barre__titre">
+        <p class="logo logo--clair" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M51.05 21A22 22 0 1 1 37.69 10.75"/></svg>smart</p>
+        <p class="barre__livreur" id="nom-livreur"></p>
+      </div>
+      <div class="barre__actions">
+        <button class="bouton-ico" type="button" id="bouton-actualiser" aria-label="Actualiser"><svg aria-hidden="true"><use href="#l-recharge"/></svg></button>
+        <button class="bouton-ico" type="button" id="bouton-sortie" aria-label="Se déconnecter"><svg aria-hidden="true"><use href="#l-sortie"/></svg></button>
+      </div>
+    </header>
+
+    <div class="alertes" id="alertes" hidden>
+      <svg aria-hidden="true"><use href="#l-cloche"/></svg>
+      <p id="alertes-texte">Activez les alertes pour être prévenu de chaque nouvelle commande, même téléphone verrouillé.</p>
+      <button class="bouton bouton--clair" type="button" id="bouton-alertes">Activer les alertes</button>
+    </div>
+
+    <nav class="onglets" aria-label="Commandes">
+      <button type="button" class="onglet" data-vue="disponibles" aria-pressed="true">Disponibles <span class="onglet__nb" id="nb-disponibles">0</span></button>
+      <button type="button" class="onglet" data-vue="enCours" aria-pressed="false">En cours <span class="onglet__nb" id="nb-enCours">0</span></button>
+      <button type="button" class="onglet" data-vue="livrees" aria-pressed="false">Livrées <span class="onglet__nb" id="nb-livrees">0</span></button>
+    </nav>
+
+    <main class="contenu" id="contenu" aria-live="polite">
+      <p class="maj" id="maj"></p>
+      <div class="liste" id="liste"></div>
+    </main>
+  </div>
+
+  <dialog class="confirmer" id="confirmer" aria-labelledby="confirmer-titre">
+    <form method="dialog">
+      <h2 id="confirmer-titre">Commande livrée&nbsp;?</h2>
+      <p id="confirmer-texte"></p>
+      <div class="confirmer__actions">
+        <button class="bouton bouton--discret" value="non">Annuler</button>
+        <button class="bouton bouton--succes" value="oui" id="confirmer-oui">Oui, livrée</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

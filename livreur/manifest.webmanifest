@@ -1,0 +1,16 @@
+{
+  "name": "Osmart Livreur",
+  "short_name": "Livreur",
+  "description": "Commandes à livrer, itinéraires et encaissements Osmart.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a3052",
+  "theme_color": "#0a3052",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

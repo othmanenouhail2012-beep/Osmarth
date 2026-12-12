@@ -12,10 +12,11 @@
    5. Graphique « commandes par jour »
    6. Classements produits et villes
    7. Liste des commandes
-   8. Fiche d'une commande (statut, note, WhatsApp)
+   8. Fiche d'une commande (statut, livreur, note, WhatsApp)
    9. Export CSV
-   10. Mode démonstration
-   11. Démarrage
+   10. Livreurs (ajout, code d'accès, alertes)
+   11. Mode démonstration
+   12. Démarrage
    ========================================================================== */
 (function () {
   "use strict";
@@ -28,6 +29,9 @@
   var CONFIG = window.OSMART_CONFIG || {};
   var BOUTIQUE = String(CONFIG.boutique || "").replace(/\/+$/, "");
   var API = BOUTIQUE + "/api/commandes";
+  var API_LIVREURS = BOUTIQUE + "/api/livreurs";
+  // Application des livreurs (site séparé) : son adresse est envoyée avec le code
+  var APPLI_LIVREUR = String(CONFIG.livreur || "https://osmart-livreur.netlify.app").replace(/\/+$/, "");
   var CLE_MDP = "osmart-admin-mdp";
   var DELAI_ABANDON = 30 * 60 * 1000;   // un brouillon de plus de 30 min = panier abandonné
   var RAFRAICHISSEMENT = 60 * 1000;     // actualisation automatique toutes les minutes
@@ -38,7 +42,7 @@
     abandonne: "Panier abandonné",
     nouvelle: "À traiter",
     confirmee: "Confirmée",
-    expediee: "Expédiée",
+    expediee: "En livraison",
     livree: "Livrée",
     annulee: "Annulée",
   };
@@ -48,7 +52,7 @@
     { id: "a-traiter", nom: "À traiter", test: function (s) { return s === "nouvelle"; } },
     { id: "abandons", nom: "Paniers abandonnés", test: function (s) { return s === "abandonne" || s === "en-cours"; } },
     { id: "confirmee", nom: "Confirmées", test: function (s) { return s === "confirmee"; } },
-    { id: "expediee", nom: "Expédiées", test: function (s) { return s === "expediee"; } },
+    { id: "expediee", nom: "En livraison", test: function (s) { return s === "expediee"; } },
     { id: "livree", nom: "Livrées", test: function (s) { return s === "livree"; } },
     { id: "annulee", nom: "Annulées", test: function (s) { return s === "annulee"; } },
     { id: "toutes", nom: "Toutes", test: function () { return true; } },
@@ -64,6 +68,10 @@
     connues: null,
     minuterie: null,
     ouverte: null,
+    livreurs: null,        // liste des livreurs (chargée à la demande)
+    livreursEnCours: null, // chargement en cours (promesse)
+    erreurLivreurs: "",
+    codeAffiche: null,     // { livreur, code } montré une seule fois
   };
 
   var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
@@ -178,8 +186,8 @@
     $("#bandeau-demo").hidden = !etat.demo;
   }
 
-  function appel(methode, chemin, corps) {
-    return window.fetch(API + (chemin || ""), {
+  function appel(methode, chemin, corps, base) {
+    return window.fetch((base || API) + (chemin || ""), {
       method: methode,
       headers: { Authorization: "Bearer " + etat.mdp, "Content-Type": "application/json" },
       body: corps ? JSON.stringify(corps) : undefined,
@@ -229,7 +237,7 @@
   function demarrerRafraichissement() {
     clearInterval(etat.minuterie);
     etat.minuterie = setInterval(function () {
-      if (document.visibilityState === "visible" && !$("#detail").open) charger(true);
+      if (document.visibilityState === "visible" && !$("#detail").open && !$("#livreurs").open) charger(true);
     }, RAFRAICHISSEMENT);
   }
 
@@ -539,7 +547,7 @@
   function correspond(c, q) {
     if (!q) return true;
     var cl = c.client || {};
-    var texte = [c.ref, cl.nom, cl.telephone, cl.ville, cl.adresse, resumeLignes(c)].join(" ").toLowerCase()
+    var texte = [c.ref, cl.nom, cl.telephone, cl.ville, cl.adresse, resumeLignes(c), c.livreur ? c.livreur.nom : ""].join(" ").toLowerCase()
       .normalize("NFD").replace(/[̀-ͯ]/g, "");
     var tel = String(cl.telephone || "").replace(/\D/g, "");
     var qTel = q.replace(/\D/g, "");
@@ -586,7 +594,7 @@
           el("td", { className: "commande__client" }, [el("strong", { text: cl.nom || "—" }), el("small", { text: [cl.ville, cl.telephone].filter(Boolean).join(" · ") })]),
           el("td", { className: "commande__produits", text: resumeLignes(c) }),
           el("td", { className: "commande__total", text: prix(c.total) }),
-          el("td", { className: "commande__statut" }, [badge(c)]),
+          el("td", { className: "commande__statut" }, [badge(c), c.livreur ? el("small", { className: "commande__livreur" }, [icone("a-camion"), c.livreur.nom]) : null]),
         ]);
       })),
     ]);
@@ -610,7 +618,10 @@
       return "Bonjour " + p + ", c'est Osmart 👋 Vous avez commencé une commande sur notre site (" + resumeLignes(c) + ", " + total +
         ") sans la finaliser. Voulez-vous que nous la confirmions pour vous ? Livraison gratuite et paiement à la livraison.";
     }
-    if (s === "expediee") return "Bonjour " + p + ", c'est Osmart 👋 Votre commande n° " + c.ref + " est en route ! Le livreur vous appellera avant de passer. Total à payer à la livraison : " + total + ".";
+    if (s === "expediee") {
+      var lv = c.livreur ? "Votre livreur " + String(c.livreur.nom || "").split(/\s+/)[0] + " (" + c.livreur.telephone + ")" : "Le livreur";
+      return "Bonjour " + p + ", c'est Osmart 👋 Votre commande n° " + c.ref + " est en route ! " + lv + " vous appellera avant de passer. Total à payer à la livraison : " + total + ".";
+    }
     if (s === "livree") return "Bonjour " + p + ", c'est Osmart 👋 Merci pour votre commande n° " + c.ref + " ! Tout se passe bien avec votre produit ? N'hésitez pas si vous avez une question.";
     var cl = c.client || {};
     return "Bonjour " + p + ", c'est Osmart 👋 Nous avons bien reçu votre commande n° " + c.ref + " : " + resumeLignes(c) + ". Total : " + total +
@@ -624,6 +635,73 @@
     return "Écrire sur WhatsApp";
   }
 
+  function lienCarte(p) {
+    return "https://www.google.com/maps/search/?api=1&query=" + p.lat + "," + p.lng;
+  }
+
+  /* Bloc « Livraison » de la fiche : qui livre, sinon prévenir un livreur */
+  function blocLivraison(c) {
+    if (c.statut === "brouillon" || c.statut === "annulee") return null;
+    var corps = [];
+    if (c.livreur) {
+      var lv = c.livreur;
+      var etapes = [];
+      if (c.priseLe) etapes.push("Prise en charge " + ilYa(t(c.priseLe)));
+      if (c.livreeLe) etapes.push("livrée le " + fmtDateHeure.format(new Date(c.livreeLe)));
+      corps.push(el("p", { className: "livraison__nom" }, [icone("a-camion"), el("strong", { text: lv.nom }), el("span", { text: lv.telephone })]));
+      if (etapes.length) corps.push(el("p", { className: "detail__aide", text: etapes.join(", ") }));
+      corps.push(el("div", { className: "livraison__actions" }, [
+        el("a", { className: "bouton bouton--contour bouton--petit", href: "tel:" + String(lv.telephone || "").replace(/[^\d+]/g, "") }, [icone("a-tel"), "Appeler le livreur"]),
+        el("a", {
+          className: "bouton bouton--contour bouton--petit", target: "_blank", rel: "noopener",
+          href: "https://wa.me/" + telInternational(lv.telephone) + "?text=" + encodeURIComponent("Bonjour " + prenomDe(lv.nom) + ", c'est Osmart. À propos de la commande " + c.ref + " (" + prenom(c) + ", " + ((c.client && c.client.ville) || "") + ") : "),
+        }, [icone("a-whatsapp"), "WhatsApp"]),
+      ]));
+    } else if (c.statut === "nouvelle" || c.statut === "confirmee") {
+      if (etat.demo && etat.livreurs === null) etat.livreurs = livreursDemo();
+      corps.push(el("p", { className: "detail__aide detail__aide--bloc", text: "Aucun livreur n'a encore pris cette commande. Vos livreurs actifs ont reçu une alerte sur leur téléphone." }));
+      var actifs = (etat.livreurs || []).filter(function (l) { return l.actif; });
+      if (etat.livreurs === null && !etat.erreurLivreurs) {
+        corps.push(el("p", { className: "detail__aide", text: "Chargement des livreurs…" }));
+        chargerLivreurs().then(function () { if (etat.ouverte === c.ref && $("#detail").open) ouvrirDetail(c.ref); });
+      } else if (!actifs.length) {
+        corps.push(el("button", { type: "button", className: "bouton bouton--contour bouton--petit", "data-cle": "gerer-livreurs", onclick: ouvrirLivreurs }, [icone("a-camion"), etat.livreurs && etat.livreurs.length ? "Gérer les livreurs" : "Ajouter un livreur"]));
+      } else {
+        var choix = el("select", { id: "detail-livreur", "data-cle": "prevenir-choix" }, actifs.map(function (l) {
+          return el("option", { value: l.id, text: l.nom + (l.notifications ? "" : " (alertes non activées)") });
+        }));
+        var envoyer = el("a", { className: "bouton bouton--whatsapp bouton--petit", target: "_blank", rel: "noopener", "data-cle": "prevenir-envoyer" }, [icone("a-whatsapp"), "Envoyer"]);
+        var majLien = function () {
+          var l = actifs.filter(function (x) { return x.id === choix.value; })[0] || actifs[0];
+          envoyer.href = "https://wa.me/" + telInternational(l.telephone) + "?text=" + encodeURIComponent(messageCommandeLivreur(c, l));
+        };
+        choix.addEventListener("change", majLien);
+        majLien();
+        corps.push(el("div", { className: "prevenir" }, [
+          el("label", { for: "detail-livreur", text: "Prévenir un livreur sur WhatsApp" }),
+          el("div", { className: "prevenir__ligne" }, [choix, envoyer]),
+          el("button", { type: "button", className: "lien-discret", "data-cle": "gerer-livreurs", onclick: ouvrirLivreurs }, ["Gérer les livreurs"]),
+        ]));
+      }
+    } else {
+      corps.push(el("p", { className: "detail__aide detail__aide--bloc", text: c.statut === "livree"
+        ? "Marquée livrée depuis le tableau de bord, sans livreur de l'application."
+        : "Passée « En livraison » depuis le tableau de bord, sans livreur de l'application." }));
+    }
+    return el("section", { className: "detail__bloc", "aria-labelledby": "detail-livraison" }, [el("h3", { id: "detail-livraison", text: "Livraison" })].concat(corps));
+  }
+
+  /* Message WhatsApp pour confier une commande à un livreur */
+  function messageCommandeLivreur(c, l) {
+    var cl = c.client || {};
+    return "Bonjour " + prenomDe(l.nom) + " 👋 Nouvelle commande Osmart " + c.ref + "\n" +
+      "📍 " + [cl.adresse, cl.ville].filter(Boolean).join(", ") + "\n" +
+      "👤 " + (prenom(c) || "Client") + "\n" +
+      "📦 " + resumeLignes(c) + "\n" +
+      "💰 À encaisser : " + prix(c.total) + "\n\n" +
+      "Prenez-la dans l'application pour avoir l'itinéraire et le numéro du client : " + APPLI_LIVREUR + "/#" + c.ref;
+  }
+
   function ouvrirDetail(ref) {
     var c = etat.commandes.filter(function (x) { return x.ref === ref; })[0];
     var d = $("#detail");
@@ -635,7 +713,7 @@
     var focus = d.open && document.activeElement && d.contains(document.activeElement) ? document.activeElement.getAttribute("data-cle") : null;
     d.textContent = "";
 
-    var fermer = el("button", { type: "button", className: "bouton-ico", "aria-label": "Fermer", onclick: function () { d.close(); } }, [icone("a-croix")]);
+    var fermer = el("button", { type: "button", className: "bouton-ico", "aria-label": "Fermer", "data-cle": "fermer", onclick: function () { d.close(); } }, [icone("a-croix")]);
     var entete = el("div", { className: "detail__entete" }, [
       el("div", null, [
         el("h2", { id: "detail-titre", text: "Commande " + c.ref }),
@@ -655,9 +733,15 @@
         el("div", null, [el("dt", { text: "Ville" }), el("dd", { text: cl.ville || "Non renseignée" })]),
         el("div", null, [el("dt", { text: "Adresse" }), el("dd", { text: cl.adresse || "Non renseignée" })]),
         cl.remarque ? el("div", null, [el("dt", { text: "Remarque" }), el("dd", { text: cl.remarque })]) : null,
+        c.position ? el("div", null, [el("dt", { text: "Position" }), el("dd", null, [
+          el("a", { className: "lien-carte", href: lienCarte(c.position), target: "_blank", rel: "noopener" }, [icone("a-position"), "Voir sur Google Maps"]),
+          c.position.precision ? el("small", { className: "detail__precision", text: " précision ≈ " + nombre(c.position.precision) + " m" }) : null,
+        ])]) : null,
       ]),
       el("div", { className: "detail__actions" }, [wa, appeler]),
     ]);
+
+    var livraison = blocLivraison(c);
 
     var produits = el("section", { className: "detail__bloc", "aria-labelledby": "detail-produits" }, [
       el("h3", { id: "detail-produits", text: "Produits" }),
@@ -688,6 +772,7 @@
       el("h3", { id: "detail-historique", text: "Historique" }),
       el("ol", { className: "detail__historique" }, (c.historique || []).slice().reverse().map(function (h) {
         var lib = h.statut === "brouillon" ? "Panier commencé" : h.statut === "nouvelle" && !h.par ? "Commande validée par le client" : LIBELLES[h.statut] || h.statut;
+        if (h.par && h.par !== "admin") lib += " (" + h.par + ")";
         return el("li", null, [el("strong", { text: lib }), el("span", { text: fmtDateHeure.format(new Date(h.le)) })]);
       })),
     ]);
@@ -701,7 +786,7 @@
     }, ["Supprimer cette commande"]);
 
     d.appendChild(entete);
-    d.appendChild(el("div", { className: "detail__corps" }, [client, produits, statuts, note, historique, el("div", { className: "detail__pied" }, [supprimer])]));
+    d.appendChild(el("div", { className: "detail__corps" }, [client, livraison, produits, statuts, note, historique, el("div", { className: "detail__pied" }, [supprimer])]));
     if (!d.open) {
       d.showModal();
       fermer.focus();
@@ -724,6 +809,7 @@
       if (changements.statut && changements.statut !== c.statut) {
         c.historique.push({ statut: changements.statut, le: maintenant, par: "admin" });
         if (!c.valideeLe) c.valideeLe = maintenant;
+        if (["nouvelle", "confirmee", "annulee"].indexOf(changements.statut) !== -1) c.livreur = null;
         c.statut = changements.statut;
       }
       if (changements.note !== undefined) c.note = changements.note;
@@ -760,10 +846,10 @@
       if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // empêche l'exécution de formules
       return '"' + s.replace(/"/g, '""') + '"';
     };
-    var entete = ["Référence", "Statut", "Créée le", "Validée le", "Nom", "Téléphone", "Ville", "Adresse", "Remarque", "Produits", "Articles", "Total (MAD)", "Note"];
+    var entete = ["Référence", "Statut", "Créée le", "Validée le", "Nom", "Téléphone", "Ville", "Adresse", "Remarque", "Produits", "Articles", "Total (MAD)", "Livreur", "Note"];
     var corps = lignes.map(function (c) {
       var cl = c.client || {};
-      return [c.ref, LIBELLES[statut(c)], c.creeLe, c.valideeLe || "", cl.nom, cl.telephone, cl.ville, cl.adresse, cl.remarque, resumeLignes(c), c.articles, c.total, c.note].map(cellule).join(";");
+      return [c.ref, LIBELLES[statut(c)], c.creeLe, c.valideeLe || "", cl.nom, cl.telephone, cl.ville, cl.adresse, cl.remarque, resumeLignes(c), c.articles, c.total, c.livreur ? c.livreur.nom : "", c.note].map(cellule).join(";");
     });
     var csv = "﻿" + [entete.map(cellule).join(";")].concat(corps).join("\r\n");
     var url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -775,8 +861,271 @@
   }
 
   /* ========================================================================
-     10. MODE DÉMONSTRATION — commandes FICTIVES générées dans le navigateur
+     10. LIVREURS — ajout, code d'accès envoyé par WhatsApp, alertes
+     ------------------------------------------------------------------------
+     Chaque livreur a un code à 6 chiffres, montré une seule fois ici puis
+     stocké chiffré par la boutique. Il se connecte à l'application livreur
+     (site séparé) avec son numéro et ce code.
      ======================================================================== */
+  function prenomDe(nom) { return String(nom || "").split(/\s+/)[0]; }
+  function groupeCode(code) { return String(code).replace(/^(\d{3})(\d{3})$/, "$1 $2"); }
+
+  function livreursDemo() {
+    return LIVREURS_DEMO.map(function (l, i) {
+      return {
+        id: l.id, nom: l.nom, telephone: l.telephone, actif: true, creeLe: null,
+        notifications: i === 0 ? 1 : 0,
+        livrees: etat.commandes.filter(function (c) { return c.statut === "livree" && c.livreur && c.livreur.id === l.id; }).length,
+        derniereLivraison: null,
+      };
+    });
+  }
+
+  function chargerLivreurs() {
+    if (etat.demo) { etat.livreurs = livreursDemo(); return Promise.resolve(true); }
+    if (etat.livreursEnCours) return etat.livreursEnCours;
+    etat.livreursEnCours = appel("GET", "", null, API_LIVREURS).then(function (d) {
+      etat.livreursEnCours = null;
+      if (d.ok) { etat.livreurs = d.livreurs; etat.erreurLivreurs = ""; return true; }
+      etat.erreurLivreurs = d.http === 401 ? "Session expirée : reconnectez-vous." : d.erreur || "Les livreurs ne sont pas disponibles (erreur " + d.http + ").";
+      return false;
+    }).catch(function () {
+      etat.livreursEnCours = null;
+      etat.erreurLivreurs = "Connexion impossible. Vérifiez internet et réessayez.";
+      return false;
+    });
+    return etat.livreursEnCours;
+  }
+
+  function ouvrirLivreurs() {
+    var d = $("#livreurs");
+    if ($("#detail").open) $("#detail").close();
+    afficherLivreurs();
+    if (!d.open) d.showModal();
+    $('[data-cle="fermer"]', d).focus();
+    chargerLivreurs().then(function () { if (d.open) afficherLivreurs(); });
+  }
+
+  function afficherLivreurs() {
+    var d = $("#livreurs");
+    var actif = document.activeElement && d.contains(document.activeElement) ? document.activeElement.getAttribute("data-cle") : null;
+    var champNom = $("#nouveau-nom", d);
+    var champTel = $("#nouveau-tel", d);
+    var saisie = { nom: champNom ? champNom.value : "", tel: champTel ? champTel.value : "" };
+    var defilement = $(".detail__corps", d) ? $(".detail__corps", d).scrollTop : 0;
+    d.textContent = "";
+
+    d.appendChild(el("div", { className: "detail__entete" }, [
+      el("div", null, [
+        el("h2", { id: "livreurs-titre", text: "Livreurs" }),
+        el("p", { className: "detail__date", text: "Ils reçoivent une alerte sur leur téléphone à chaque nouvelle commande." }),
+      ]),
+      el("button", { type: "button", className: "bouton-ico", "aria-label": "Fermer", "data-cle": "fermer", onclick: function () { d.close(); } }, [icone("a-croix")]),
+    ]));
+
+    var blocs = [];
+    if (etat.demo) blocs.push(el("p", { className: "livreurs__demo" }, [icone("a-alerte"), el("span", { text: "Démonstration : livreurs fictifs. Connectez-vous avec le mot de passe pour ajouter les vôtres." })]));
+    if (etat.codeAffiche) blocs.push(blocCode(etat.codeAffiche));
+    if (!etat.demo) blocs.push(formulaireLivreur(saisie));
+    blocs.push(listeLivreurs());
+    blocs.push(blocMarche());
+    var corps = el("div", { className: "detail__corps" }, blocs);
+    d.appendChild(corps);
+    corps.scrollTop = defilement;
+    var cible = actif && d.querySelector('[data-cle="' + actif + '"]');
+    if (cible) cible.focus();
+  }
+
+  function messageCodeLivreur(l, code) {
+    return "Bonjour " + prenomDe(l.nom) + " 👋\n" +
+      "Voici votre accès à l'application Osmart Livreur :\n" + APPLI_LIVREUR + "\n\n" +
+      "Numéro : " + l.telephone + "\n" +
+      "Code : " + code + "\n\n" +
+      "1. Ouvrez le lien sur votre téléphone.\n" +
+      "2. Sur iPhone : touchez Partager puis « Sur l'écran d'accueil », et ouvrez l'application depuis l'écran d'accueil.\n" +
+      "3. Connectez-vous puis touchez « Activer les alertes » : vous serez prévenu à chaque nouvelle commande.\n\n" +
+      "Ne donnez ce code à personne.";
+  }
+
+  function blocCode(x) {
+    var message = messageCodeLivreur(x.livreur, x.code);
+    return el("section", { className: "detail__bloc code-livreur", "aria-labelledby": "code-titre" }, [
+      el("h3", { id: "code-titre", text: "Code de " + x.livreur.nom }),
+      el("p", { className: "code-livreur__code", text: groupeCode(x.code) }),
+      el("p", { className: "detail__aide", text: "Ce code n'est montré qu'une fois. Envoyez-le maintenant, avec le lien de l'application." }),
+      el("div", { className: "code-livreur__actions" }, [
+        el("a", {
+          className: "bouton bouton--whatsapp", target: "_blank", rel: "noopener", "data-cle": "code-wa",
+          href: "https://wa.me/" + telInternational(x.livreur.telephone) + "?text=" + encodeURIComponent(message),
+        }, [icone("a-whatsapp"), "Envoyer par WhatsApp"]),
+        el("button", { type: "button", className: "bouton bouton--contour", "data-cle": "code-copier", onclick: function () { copier(message, this); } }, [icone("a-copie"), "Copier le message"]),
+      ]),
+      el("button", { type: "button", className: "bouton bouton--discret bouton--petit", "data-cle": "code-fini", onclick: function () { etat.codeAffiche = null; afficherLivreurs(); $('#livreurs [data-cle="fermer"]').focus(); } }, ["C'est envoyé : masquer le code"]),
+    ]);
+  }
+
+  function copier(texte, bouton) {
+    var fini = function (ok) { toast(ok ? "Message copié : collez-le dans WhatsApp" : "Copie impossible sur cet appareil"); if (bouton) bouton.focus(); };
+    var ancien = function () {
+      var z = el("textarea", { readonly: "", "aria-hidden": "true" });
+      z.value = texte;
+      z.style.position = "fixed";
+      z.style.opacity = "0";
+      $("#livreurs").appendChild(z);
+      z.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      z.remove();
+      return ok;
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(texte).then(function () { fini(true); }, function () { fini(ancien()); });
+    else fini(ancien());
+  }
+
+  function formulaireLivreur(saisie) {
+    var erreur = el("p", { className: "livreurs__erreur", id: "nouveau-erreur", role: "alert" });
+    var nom = el("input", { id: "nouveau-nom", name: "nom", type: "text", autocomplete: "off", maxlength: "60", required: "", "data-cle": "nouveau-nom", placeholder: "Ex. Karim Benali", "aria-describedby": "nouveau-erreur" });
+    var tel = el("input", { id: "nouveau-tel", name: "telephone", type: "tel", inputmode: "tel", autocomplete: "off", maxlength: "20", required: "", "data-cle": "nouveau-tel", placeholder: "06 12 34 56 78", "aria-describedby": "nouveau-erreur" });
+    nom.value = saisie.nom;
+    tel.value = saisie.tel;
+    var bouton = el("button", { type: "submit", className: "bouton bouton--primaire", "data-cle": "nouveau-ok" }, [icone("a-cle"), "Ajouter et créer son code"]);
+    var form = el("form", { className: "detail__bloc livreurs__form", novalidate: "", "aria-labelledby": "nouveau-titre" }, [
+      el("h3", { id: "nouveau-titre", text: "Ajouter un livreur" }),
+      el("div", { className: "champ" }, [el("label", { for: "nouveau-nom", text: "Nom" }), nom]),
+      el("div", { className: "champ" }, [el("label", { for: "nouveau-tel", text: "Téléphone (celui de son WhatsApp)" }), tel]),
+      erreur,
+      bouton,
+    ]);
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (nom.value.trim().length < 2) { erreur.textContent = "Indiquez le nom du livreur."; nom.focus(); return; }
+      if (tel.value.replace(/\D/g, "").length < 9) { erreur.textContent = "Indiquez son numéro (ex. 06 12 34 56 78)."; tel.focus(); return; }
+      bouton.disabled = true;
+      erreur.textContent = "";
+      appel("POST", "", { nom: nom.value.trim(), telephone: tel.value.trim() }, API_LIVREURS).then(function (d) {
+        bouton.disabled = false;
+        if (!d.ok) { erreur.textContent = d.erreur || "Ajout impossible (erreur " + d.http + ")."; return; }
+        nom.value = "";
+        tel.value = "";
+        etat.livreurs = (etat.livreurs || []).concat([d.livreur]);
+        etat.codeAffiche = { livreur: d.livreur, code: d.code };
+        afficherLivreurs();
+        $("#livreurs .detail__corps").scrollTop = 0;
+        $('#livreurs [data-cle="code-wa"]').focus();
+        toast("Livreur ajouté : " + d.livreur.nom);
+      }).catch(function () {
+        bouton.disabled = false;
+        erreur.textContent = "Connexion impossible, réessayez.";
+      });
+    });
+    return form;
+  }
+
+  function listeLivreurs() {
+    var n = etat.livreurs ? etat.livreurs.length : 0;
+    var contenu;
+    if (etat.livreurs === null) {
+      contenu = etat.erreurLivreurs
+        ? el("div", { className: "livreurs__vide" }, [
+          el("p", { className: "livreurs__erreur", text: etat.erreurLivreurs }),
+          el("button", {
+            type: "button", className: "bouton bouton--contour bouton--petit", "data-cle": "reessayer",
+            onclick: function () { etat.erreurLivreurs = ""; afficherLivreurs(); chargerLivreurs().then(afficherLivreurs); },
+          }, ["Réessayer"]),
+        ])
+        : el("p", { className: "detail__aide", text: "Chargement…" });
+    } else if (!n) {
+      contenu = el("p", { className: "detail__aide", text: "Aucun livreur pour l'instant. Ajoutez le premier ci-dessus : un code à 6 chiffres sera créé pour lui." });
+    } else {
+      contenu = el("ul", { className: "livreurs__liste" }, etat.livreurs.slice().sort(function (a, b) {
+        return (b.actif ? 1 : 0) - (a.actif ? 1 : 0) || String(a.nom).localeCompare(String(b.nom), "fr");
+      }).map(carteLivreur));
+    }
+    return el("section", { className: "detail__bloc", "aria-labelledby": "liste-livreurs-titre" }, [
+      el("h3", { id: "liste-livreurs-titre", text: "Vos livreurs" + (n ? " (" + n + ")" : "") }),
+      contenu,
+    ]);
+  }
+
+  function carteLivreur(l) {
+    var enCours = etat.commandes.filter(function (c) { return c.statut === "expediee" && c.livreur && c.livreur.id === l.id; }).length;
+    var stats = l.livrees
+      ? l.livrees + " livraison" + (l.livrees > 1 ? "s" : "") + (l.derniereLivraison ? " · dernière " + ilYa(t(l.derniereLivraison)) : "")
+      : "Aucune livraison pour l'instant";
+    if (enCours) stats = enCours + " en cours · " + stats;
+    return el("li", { className: "livreur" + (l.actif ? "" : " livreur--eteint") }, [
+      el("div", { className: "livreur__tete" }, [
+        el("p", { className: "livreur__nom", text: l.nom }),
+        el("a", { className: "livreur__tel", href: "tel:" + String(l.telephone || "").replace(/[^\d+]/g, ""), text: l.telephone }),
+      ]),
+      el("div", { className: "livreur__pastilles" }, [
+        el("span", { className: "pastille " + (l.actif ? "pastille--bon" : "pastille--eteinte"), text: l.actif ? "Actif" : "Désactivé" }),
+        el("span", { className: "pastille " + (l.notifications ? "pastille--bon" : "pastille--alerte"), text: l.notifications ? "Alertes activées" : "Alertes pas encore activées" }),
+      ]),
+      el("p", { className: "livreur__stats", text: stats }),
+      etat.demo ? null : el("div", { className: "livreur__actions" }, [
+        el("button", { type: "button", className: "bouton bouton--contour bouton--petit", "data-cle": "code-" + l.id, onclick: function () { nouveauCodeLivreur(l); } }, [icone("a-cle"), "Nouveau code"]),
+        el("button", {
+          type: "button", className: "bouton bouton--contour bouton--petit", "data-cle": "actif-" + l.id,
+          onclick: function () { modifierLivreur(l, { actif: !l.actif }, (l.actif ? "Accès désactivé : " : "Accès réactivé : ") + l.nom); },
+        }, [l.actif ? "Désactiver" : "Réactiver"]),
+        el("button", { type: "button", className: "bouton bouton--danger bouton--petit", "data-cle": "suppr-" + l.id, onclick: function () { supprimerLivreur(l); } }, ["Supprimer"]),
+      ]),
+    ]);
+  }
+
+  function nouveauCodeLivreur(l) {
+    if (!window.confirm("Créer un nouveau code pour " + l.nom + " ? L'ancien code ne marchera plus et son téléphone sera déconnecté.")) return;
+    modifierLivreur(l, { nouveauCode: true }, "Nouveau code créé");
+  }
+
+  function modifierLivreur(l, changements, message) {
+    appel("PATCH", "/" + encodeURIComponent(l.id), changements, API_LIVREURS).then(function (d) {
+      if (!d.ok) { toast(d.erreur || "Modification impossible."); return; }
+      etat.livreurs = (etat.livreurs || []).map(function (x) { return x.id === l.id ? d.livreur : x; });
+      if (d.code) etat.codeAffiche = { livreur: d.livreur, code: d.code };
+      afficherLivreurs();
+      if (d.code) {
+        $("#livreurs .detail__corps").scrollTop = 0;
+        $('#livreurs [data-cle="code-wa"]').focus();
+      }
+      toast(message);
+    }).catch(function () { toast("Connexion impossible, réessayez."); });
+  }
+
+  function supprimerLivreur(l) {
+    if (!window.confirm("Supprimer " + l.nom + " ? Ce livreur ne pourra plus se connecter à l'application.")) return;
+    appel("DELETE", "/" + encodeURIComponent(l.id), null, API_LIVREURS).then(function (d) {
+      if (!d.ok) { toast(d.erreur || "Suppression impossible."); return; }
+      etat.livreurs = (etat.livreurs || []).filter(function (x) { return x.id !== l.id; });
+      if (etat.codeAffiche && etat.codeAffiche.livreur.id === l.id) etat.codeAffiche = null;
+      afficherLivreurs();
+      $('#livreurs [data-cle="fermer"]').focus();
+      toast("Livreur supprimé : " + l.nom);
+    }).catch(function () { toast("Connexion impossible, réessayez."); });
+  }
+
+  function blocMarche() {
+    return el("section", { className: "detail__bloc", "aria-labelledby": "marche-titre" }, [
+      el("h3", { id: "marche-titre", text: "Comment ça marche" }),
+      el("ol", { className: "etapes" }, [
+        el("li", { text: "Ajoutez le livreur ici : un code à 6 chiffres est créé." }),
+        el("li", { text: "Envoyez-lui le code par WhatsApp avec le bouton vert. Le lien de l'application est dans le message." }),
+        el("li", { text: "Sur son téléphone, le livreur ouvre le lien, se connecte et touche « Activer les alertes ». Sur iPhone, il faut d'abord ajouter l'application à l'écran d'accueil (Partager › Sur l'écran d'accueil)." }),
+        el("li", { text: "À chaque commande, les livreurs actifs reçoivent une alerte. Le premier qui la prend la fait passer « En livraison » ici, et le client voit son prénom et son numéro." }),
+      ]),
+      el("a", { className: "bouton bouton--contour bouton--petit", href: APPLI_LIVREUR + "/", target: "_blank", rel: "noopener" }, [icone("a-lien"), "Ouvrir l'application livreur"]),
+    ]);
+  }
+
+  /* ========================================================================
+     11. MODE DÉMONSTRATION — commandes et livreurs FICTIFS, générés dans le navigateur
+     ======================================================================== */
+  var LIVREURS_DEMO = [
+    { id: "demo-1", nom: "Karim B. (fictif)", telephone: "06 00 00 00 01" },
+    { id: "demo-2", nom: "Hamza E. (fictif)", telephone: "06 00 00 00 02" },
+  ];
+
   function genererDemo() {
     var CAT = window.OsmartCatalogue;
     if (!CAT) return [];
@@ -834,6 +1183,7 @@
         majLe: historique[historique.length - 1].le,
         valideeLe: statutDemo === "brouillon" ? null : iso,
         note: statutDemo === "confirmee" && hasard() < 0.4 ? "Client rappelé, d'accord pour la livraison." : "",
+        livreur: statutDemo === "expediee" || statutDemo === "livree" ? choisir(LIVREURS_DEMO) : null,
         historique: historique,
       });
     }
@@ -841,7 +1191,7 @@
   }
 
   /* ========================================================================
-     11. AFFICHAGE GLOBAL ET DÉMARRAGE
+     12. AFFICHAGE GLOBAL ET DÉMARRAGE
      ======================================================================== */
   function afficher() {
     var b = bornes(etat.periode);
@@ -863,6 +1213,13 @@
     return String(v || "")
       .replace(/[\u2010-\u2015\u2212]/g, "-")
       .replace(/^[\s`'"«»“”‘’]+|[\s`'"«»“”‘’]+$/g, "");
+  }
+
+  function oublierLivreurs() {
+    etat.livreurs = null;
+    etat.erreurLivreurs = "";
+    etat.codeAffiche = null;
+    if ($("#livreurs").open) $("#livreurs").close();
   }
 
   function demarrer() {
@@ -892,8 +1249,11 @@
         demarrerRafraichissement();
       });
     });
+    $("#bouton-livreurs").addEventListener("click", ouvrirLivreurs);
+    $("#livreurs").addEventListener("click", function (e) { if (e.target === $("#livreurs")) $("#livreurs").close(); });
     $("#bouton-demo").addEventListener("click", function () {
       etat.demo = true;
+      oublierLivreurs();
       etat.commandes = genererDemo();
       montrerApp();
       afficher();
@@ -902,6 +1262,7 @@
     $("#quitter-demo").addEventListener("click", function () {
       etat.demo = false;
       etat.commandes = [];
+      oublierLivreurs();
       montrerConnexion("");
     });
     $("#bouton-sortie").addEventListener("click", function () {
@@ -910,6 +1271,7 @@
       etat.demo = false;
       etat.commandes = [];
       etat.connues = null;
+      oublierLivreurs();
       montrerConnexion("Vous êtes déconnecté.");
     });
     $("#bouton-actualiser").addEventListener("click", function () {

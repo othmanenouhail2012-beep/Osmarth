@@ -412,6 +412,27 @@ code {
 .barre__actions {
   display: flex;
   gap: 2px;
+  margin-left: auto;
+}
+
+/* Téléphone : l'heure de mise à jour reste lue, mais ne pousse pas les boutons */
+@media (max-width: 559px) {
+  .barre__maj {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .barre {
+    gap: 6px;
+    padding-inline: 12px 8px;
+  }
+
+  .barre .bouton-ico {
+    width: 40px;
+  }
 }
 
 .barre .bouton-ico:hover {
@@ -1199,6 +1220,345 @@ code {
   padding-top: 6px;
 }
 
+/* — Livreurs : bouton de la barre, liste, fiche, panneau — */
+.bouton-ico__texte {
+  /* lu par les lecteurs d'écran ; visible à partir de la tablette */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.commande__statut {
+  text-align: right;
+}
+
+.commande__livreur {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 4px;
+  color: var(--texte-doux);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.commande__livreur .ico {
+  width: 14px;
+  height: 14px;
+}
+
+.lien-carte {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--marque);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.lien-carte .ico {
+  width: 18px;
+  height: 18px;
+}
+
+.detail__precision {
+  color: var(--texte-doux);
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.detail__aide--bloc {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 0.88rem;
+}
+
+.livraison__nom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 0 0 4px;
+  font-size: 1.05rem;
+}
+
+.livraison__nom .ico {
+  color: var(--marque);
+}
+
+.livraison__nom span {
+  color: var(--texte-doux);
+  font-weight: 600;
+}
+
+.livraison__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.prevenir {
+  display: grid;
+  gap: 8px;
+}
+
+.prevenir label,
+.champ label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.prevenir__ligne {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.prevenir select,
+.champ input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--bordure);
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: inherit;
+  font: inherit;
+}
+
+.prevenir select:focus,
+.champ input:focus {
+  outline: none;
+  border-color: var(--marque);
+  box-shadow: 0 0 0 3px rgba(37, 125, 224, 0.2);
+}
+
+.prevenir .bouton {
+  min-height: 46px;
+}
+
+.lien-discret {
+  justify-self: start;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--marque);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.livreurs__demo {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--alerte-fond);
+  color: var(--alerte-texte);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.livreurs__form {
+  display: grid;
+  gap: 12px;
+}
+
+.livreurs__form h3 {
+  margin-bottom: 0;
+}
+
+.champ {
+  display: grid;
+  gap: 6px;
+}
+
+.livreurs__erreur {
+  margin: 0;
+  color: var(--danger);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.livreurs__erreur:empty {
+  display: none;
+}
+
+.livreurs__vide {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+}
+
+/* Code montré une seule fois */
+.code-livreur {
+  display: grid;
+  gap: 10px;
+  border: 2px solid var(--marque);
+}
+
+.code-livreur h3 {
+  margin-bottom: 0;
+}
+
+.code-livreur__code {
+  margin: 0;
+  color: var(--marque-fonce);
+  font-size: 2.6rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  line-height: 1.1;
+}
+
+@media (prefers-color-scheme: dark) {
+  .code-livreur__code {
+    color: var(--marque);
+  }
+}
+
+.code-livreur .detail__aide {
+  margin: 0;
+}
+
+.code-livreur__actions {
+  display: grid;
+  gap: 8px;
+}
+
+.code-livreur .bouton--discret {
+  justify-self: center;
+}
+
+/* Liste des livreurs */
+.livreurs__liste {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.livreur {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--bordure);
+  border-radius: 14px;
+}
+
+.livreur--eteint {
+  background: var(--surface-2);
+}
+
+.livreur--eteint .livreur__nom {
+  color: var(--texte-doux);
+}
+
+.livreur__tete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+}
+
+.livreur__nom {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.livreur__tel {
+  color: var(--marque);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+}
+
+.livreur__pastilles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pastille {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.pastille--bon {
+  background: rgba(0, 108, 16, 0.1);
+  color: var(--bon);
+}
+
+.pastille--alerte {
+  background: var(--alerte-fond);
+  color: var(--alerte-texte);
+}
+
+.pastille--eteinte {
+  color: var(--texte-doux);
+  border: 1px solid var(--bordure);
+}
+
+.livreur__stats {
+  margin: 0;
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+}
+
+.livreur__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.etapes {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding-left: 22px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.etapes li::marker {
+  color: var(--marque);
+  font-weight: 800;
+}
+
+@media (min-width: 700px) {
+  .bouton-ico--texte {
+    display: inline-flex;
+    gap: 6px;
+    width: auto;
+    padding: 0 12px 0 10px;
+    font-weight: 700;
+  }
+
+  .bouton-ico--texte .bouton-ico__texte {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+}
+
 /* — Message éphémère — */
 .toast {
   position: fixed;
@@ -1321,6 +1681,10 @@ code {
 
   .commande__statut {
     text-align: left;
+  }
+
+  .commande__livreur {
+    justify-content: flex-start;
   }
 }
 

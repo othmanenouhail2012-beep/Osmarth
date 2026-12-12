@@ -194,7 +194,7 @@
     $("#contenu").classList.add("est-en-chargement");
     return appel("GET").then(function (d) {
       $("#contenu").classList.remove("est-en-chargement");
-      if (d.http === 401) { oublierMdp(); montrerConnexion("Mot de passe incorrect."); return false; }
+      if (d.http === 401) { oublierMdp(); montrerConnexion("Mot de passe incorrect. Touchez l’œil pour voir ce que vous avez tapé."); return false; }
       if (d.http === 503) { montrerConnexion(d.erreur || "Mot de passe non configuré sur Netlify."); return false; }
       if (!d.ok) throw new Error(d.erreur || "Erreur " + d.http);
       signalerNouvelles(d.commandes);
@@ -857,10 +857,26 @@
     if ($("#detail").open && etat.ouverte) ouvrirDetail(etat.ouverte);
   }
 
+  // Un mot de passe copié-collé sur iPad ou téléphone arrive souvent avec des
+  // espaces, des guillemets ou des accents graves autour : on les retire.
+  function nettoyerMdp(v) {
+    return String(v || "")
+      .replace(/[\u2010-\u2015\u2212]/g, "-")
+      .replace(/^[\s`'"«»“”‘’]+|[\s`'"«»“”‘’]+$/g, "");
+  }
+
   function demarrer() {
+    $("#voir-mdp").addEventListener("click", function () {
+      var champ = $("#mdp");
+      var visible = champ.type === "password";
+      champ.type = visible ? "text" : "password";
+      this.setAttribute("aria-pressed", String(visible));
+      this.setAttribute("aria-label", visible ? "Masquer le mot de passe" : "Afficher le mot de passe");
+    });
     $("#form-connexion").addEventListener("submit", function (e) {
       e.preventDefault();
-      var mdp = $("#mdp").value;
+      var mdp = nettoyerMdp($("#mdp").value);
+      $("#mdp").value = mdp;
       if (!mdp) { $("#connexion-erreur").textContent = "Saisissez le mot de passe."; return; }
       etat.mdp = mdp;
       etat.demo = false;
@@ -871,6 +887,8 @@
         if (!ok) return;
         garderMdp(mdp, $("#se-souvenir").checked);
         $("#mdp").value = "";
+        $("#mdp").type = "password";
+        $("#voir-mdp").setAttribute("aria-pressed", "false");
         demarrerRafraichissement();
       });
     });

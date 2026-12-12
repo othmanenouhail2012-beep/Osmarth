@@ -182,9 +182,21 @@ et `OSMART_LIVREUR_ORIGINE`.
 | Fiche technique accueil | 3,5 L, 150 L par cartouche, etc. | `index.html`, section `#caracteristiques` ; supprimez ensuite la mention `note-exemple` |
 | Coût par litre | ≈ 0,33 / 4 / < 0,01 MAD | `index.html`, section `#comparaison` |
 | Réseaux sociaux | `instagram.com/osmart.ma`, etc. | pied de page des pages |
-| Nom de domaine | `www.osmart.ma` | balises `canonical` et `og:` des pages, `robots.txt`, `sitemap.xml` |
+| Adresse du site | `https://osmart-boutique.netlify.app` (à changer si vous prenez un nom de domaine, ex. `osmart.ma`) | balises `canonical` et `og:` des pages, `robots.txt`, `sitemap.xml` |
 | Horaires | Lundi–samedi, 9h–20h | `contact.html` |
 | Mentions légales | `[RAISON SOCIALE]`, ICE, RC, CNDP, durée de conservation… | `mentions-legales.html` (passages surlignés) |
+
+## Apparaître sur Google
+
+1. Ouvrez <https://search.google.com/search-console> avec votre compte Google.
+2. « Ajouter une propriété » › **Préfixe de l'URL** › `https://osmart-boutique.netlify.app/`.
+3. Choisissez la méthode **Balise HTML** et copiez le code `content="…"`. Il se colle dans
+   `index.html`, à la place de la ligne `google-site-verification` (commentée), puis on republie.
+4. Touchez « Valider », puis menu **Sitemaps** › ajoutez `sitemap.xml`.
+5. « Inspection de l'URL » › collez l'adresse du site › **Demander l'indexation**.
+
+Comptez quelques jours à quelques semaines. Un nom de domaine à vous (ex. `osmart.ma`) et une
+fiche **Google Business Profile** aident beaucoup à sortir en premier sur « Osmart ».
 
 ## Composants d'interface
 

@@ -1,5 +1,6 @@
-# [À REMPLACER] Remplacez www.osmart.ma par votre nom de domaine
+# Les moteurs de recherche peuvent tout lire.
+# (Le compte client porte une balise noindex : Google ne l'affiche pas.)
 User-agent: *
 Allow: /
 
-Sitemap: https://www.osmart.ma/sitemap.xml
+Sitemap: https://osmart-boutique.netlify.app/sitemap.xml

@@ -4,8 +4,14 @@ Site en HTML, CSS et JavaScript sans framework : boutique de 21 produits de filt
 panier, commande avec paiement à la livraison (confirmée sur WhatsApp), et **tableau de bord**
 pour suivre les commandes et relancer les paniers abandonnés.
 
-Le site s'ouvre tel quel (double-clic). L'enregistrement des commandes et le tableau de bord
-ont besoin d'être publiés sur **Netlify** (gratuit), voir plus bas.
+Deux sites séparés, reliés entre eux :
+
+| Site | Adresse | Pour qui |
+| --- | --- | --- |
+| Boutique | <https://osmart-boutique.netlify.app> | vos clients |
+| Tableau de bord | <https://osmart-tableau-de-bord.netlify.app> | vous seul (mot de passe) |
+
+La boutique enregistre les commandes ; le tableau de bord, à une autre adresse, les lit.
 
 ## Ouvrir le site en local
 
@@ -28,9 +34,10 @@ produits.html          Boutique : quiz « Trouvez votre filtre », filtres, rech
 produit.html           Fiche produit (produit.html#carafe, produit.html#douche…)
 contact.html           Panier + formulaire de commande (enregistrement + WhatsApp)
 mentions-legales.html  Mentions légales, confidentialité, conditions de vente
-admin/                 Tableau de bord des commandes (protégé par mot de passe)
-netlify/functions/     Fonction serveur qui enregistre et lit les commandes
-netlify.toml           Réglages Netlify (dossier publié, en-têtes de sécurité)
+tableau-de-bord/       LE TABLEAU DE BORD (site Netlify séparé, voir config.js)
+netlify/functions/     Fonction serveur de la boutique : enregistre et lit les commandes
+netlify.toml           Réglages Netlify de la boutique
+outils/construire.mjs  Copie les fichiers publics de la boutique dans _site
 css/style.css          Tous les styles (couleurs et polices en variables en haut du fichier)
 js/catalogue.js        LES PRODUITS ET LES PRIX (un seul endroit pour tout le site)
 js/illustrations.js    Dessins des produits sans photo
@@ -42,21 +49,32 @@ images/                Images WebP optimisées, favicons, image de partage (og-i
 images/originaux/      Copies des images d'origine utilisées (non chargées par le site)
 ```
 
-## Mettre en ligne sur Netlify (commandes + tableau de bord)
+## Les deux sites sur Netlify
 
-1. Créez un compte sur <https://app.netlify.com> puis **Add new site › Import an existing project**
-   et choisissez ce dépôt GitHub (branche `claude/serene-fermi-seiv7h`, ou `main` si vous la créez).
-   Netlify lit `netlify.toml` : aucun réglage de construction à saisir.
-2. **Site configuration › Environment variables › Add a variable** :
-   `OSMART_ADMIN_PASSWORD` = un mot de passe long, connu de vous seul. Redéployez ensuite
-   (**Deploys › Trigger deploy**).
-3. Ouvrez `https://votre-site.netlify.app/admin/`, saisissez le mot de passe :
-   vos commandes apparaissent. Sur iPad, « Partager › Sur l'écran d'accueil » en fait une appli.
-4. (Facultatif) **Domain management** pour brancher `osmart.ma`.
+Les deux sites sont déjà créés et en ligne sur votre compte Netlify :
+`osmart-boutique` et `osmart-tableau-de-bord`.
 
-Les commandes sont stockées dans Netlify Blobs (inclus, rien à installer). Le mot de passe n'est
-jamais écrit dans le code. Sans ce mot de passe, `admin/#demo` montre le tableau de bord avec des
-commandes **fictives**.
+**Réglages de la boutique** (Netlify › osmart-boutique › Site configuration › Environment variables) :
+
+| Variable | Rôle |
+| --- | --- |
+| `OSMART_ADMIN_PASSWORD` | mot de passe du tableau de bord ; changez-le ici quand vous voulez, puis redéployez |
+| `OSMART_TABLEAU_ORIGINE` | adresse du tableau de bord autorisée à lire les commandes (`https://osmart-tableau-de-bord.netlify.app`) |
+
+**Réglage du tableau de bord** : `tableau-de-bord/config.js` contient l'adresse de la boutique.
+Si vous branchez un nom de domaine (ex. `osmart.ma`), changez l'adresse à ces deux endroits.
+
+Les commandes sont stockées dans Netlify Blobs, sur le site de la boutique (inclus, rien à
+installer). Le mot de passe n'est jamais écrit dans le code. `…/#demo` à la fin de l'adresse du
+tableau de bord montre des commandes **fictives** pour essayer sans risque.
+
+### Mettre à jour les sites automatiquement (facultatif)
+
+Pour que chaque modification poussée sur GitHub se mette en ligne seule, reliez chaque site au
+dépôt dans Netlify (**Site configuration › Build & deploy › Link repository**) :
+
+- `osmart-boutique` : dossier de base vide (racine du dépôt) ; tout est lu dans `netlify.toml`.
+- `osmart-tableau-de-bord` : **Base directory** = `tableau-de-bord`.
 
 ### Ce que fait le tableau de bord
 
@@ -81,8 +99,12 @@ visiteur et la politique de confidentialité l'explique (loi 09-08).
 
 ```bash
 npm install
-npx netlify-cli dev        # avec OSMART_ADMIN_PASSWORD=... dans un fichier .env
+node outils/construire.mjs
+npx netlify-cli dev --dir _site   # avec OSMART_ADMIN_PASSWORD=... dans un fichier .env
 ```
+
+Pour le tableau de bord en local, copiez `js/catalogue.js` dans `tableau-de-bord/` et mettez
+l'adresse locale de la boutique dans `tableau-de-bord/config.js`.
 
 ## À remplacer avant la mise en ligne
 

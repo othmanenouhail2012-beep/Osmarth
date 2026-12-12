@@ -23,7 +23,11 @@
   /* ========================================================================
      1. RÉGLAGES ET OUTILS
      ======================================================================== */
-  var API = "/api/commandes";
+  // Le tableau de bord est un site séparé : il lit les commandes de la boutique
+  // dont l'adresse est réglée dans config.js (vide = même site).
+  var CONFIG = window.OSMART_CONFIG || {};
+  var BOUTIQUE = String(CONFIG.boutique || "").replace(/\/+$/, "");
+  var API = BOUTIQUE + "/api/commandes";
   var CLE_MDP = "osmart-admin-mdp";
   var DELAI_ABANDON = 30 * 60 * 1000;   // un brouillon de plus de 30 min = panier abandonné
   var RAFRAICHISSEMENT = 60 * 1000;     // actualisation automatique toutes les minutes
@@ -775,6 +779,7 @@
      ======================================================================== */
   function genererDemo() {
     var CAT = window.OsmartCatalogue;
+    if (!CAT) return [];
     var graine = 7;
     var hasard = function () { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
     var choisir = function (l) { return l[Math.floor(hasard() * l.length)]; };
@@ -915,7 +920,9 @@
       if (document.visibilityState === "visible" && etat.mdp && !etat.demo) charger(true);
     });
 
-    // Démonstration demandée par l'adresse (admin/#demo)
+    if (BOUTIQUE) $("#lien-boutique").href = BOUTIQUE + "/";
+
+    // Démonstration demandée par l'adresse (…/#demo)
     if (window.location.hash === "#demo") { $("#bouton-demo").click(); return; }
     var mdp = lireMdp();
     if (mdp) {

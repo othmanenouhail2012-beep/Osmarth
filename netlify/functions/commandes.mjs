@@ -13,6 +13,11 @@
    Netlify : Site configuration › Environment variables ›
    OSMART_ADMIN_PASSWORD. Il n'est jamais écrit dans le code.
 
+   Le tableau de bord est un SITE SÉPARÉ. Son adresse doit figurer dans la
+   variable OSMART_TABLEAU_ORIGINE (ex. https://osmart-tableau-de-bord.netlify.app ;
+   plusieurs adresses séparées par des virgules) : seules ces adresses ont
+   le droit de lire les commandes depuis un navigateur.
+
    Les prix et les totaux sont recalculés ici à partir de js/catalogue.js :
    un visiteur ne peut pas modifier le prix de sa commande.
    ========================================================================== */
@@ -28,6 +33,29 @@ const TELEPHONE = /^(?:\+212|00212|0)[5-8]\d{8}$/;
 const TAILLE_MAX = 16 * 1024;
 const LIGNES_MAX = 30;
 const QUANTITE_MAX = 20;
+
+/* Adresses du tableau de bord autorisées à appeler l'API (CORS) */
+function origineAutorisee(req) {
+  const origine = req.headers.get("origin");
+  if (!origine) return null;
+  const liste = String(process.env.OSMART_TABLEAU_ORIGINE || "")
+    .split(",")
+    .map((o) => o.trim().replace(/\/+$/, ""))
+    .filter(Boolean);
+  return liste.includes(origine) ? origine : null;
+}
+
+function entetesCors(req) {
+  const origine = origineAutorisee(req);
+  if (!origine) return { Vary: "Origin" };
+  return {
+    "Access-Control-Allow-Origin": origine,
+    "Access-Control-Allow-Methods": "GET, PATCH, DELETE, OPTIONS",
+    "Access-Control-Allow-Headers": "Authorization, Content-Type",
+    "Access-Control-Max-Age": "600",
+    Vary: "Origin",
+  };
+}
 
 const json = (donnees, statut = 200) =>
   new Response(JSON.stringify(donnees), {
@@ -164,6 +192,15 @@ async function modifier(req, store, ref) {
 }
 
 export default async (req, context) => {
+  const cors = entetesCors(req);
+  // Pré-vérification du navigateur avant un appel du tableau de bord
+  if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
+  const reponse = await traiter(req, context);
+  for (const [cle, valeur] of Object.entries(cors)) reponse.headers.set(cle, valeur);
+  return reponse;
+};
+
+async function traiter(req, context) {
   const store = getStore({ name: "commandes", consistency: "strong" });
   const ref = context.params && context.params.ref;
 
@@ -181,7 +218,7 @@ export default async (req, context) => {
     return json({ ok: true });
   }
   return json({ ok: false, erreur: "Méthode non prise en charge." }, 405);
-};
+}
 
 export const config = {
   path: ["/api/commandes", "/api/commandes/:ref"],

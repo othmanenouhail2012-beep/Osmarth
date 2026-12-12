@@ -9,13 +9,14 @@
   <meta name="theme-color" content="#0a3052">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Osmart Admin">
-  <link rel="icon" href="../images/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="admin.css">
-  <script src="../js/catalogue.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="catalogue.js" defer></script>
   <script src="admin.js" defer></script>
 </head>
 <body>
@@ -59,7 +60,7 @@
       <div class="barre__actions">
         <button class="bouton-ico" type="button" id="bouton-actualiser" aria-label="Actualiser"><svg aria-hidden="true"><use href="#a-recharge"/></svg></button>
         <button class="bouton-ico" type="button" id="bouton-csv" aria-label="Exporter la liste en CSV (Excel)"><svg aria-hidden="true"><use href="#a-telecharger"/></svg></button>
-        <a class="bouton-ico" href="../index.html" target="_blank" rel="noopener" aria-label="Ouvrir le site"><svg aria-hidden="true"><use href="#a-maison"/></svg></a>
+        <a class="bouton-ico" id="lien-boutique" href="https://osmart-boutique.netlify.app/" target="_blank" rel="noopener" aria-label="Ouvrir la boutique"><svg aria-hidden="true"><use href="#a-maison"/></svg></a>
         <button class="bouton-ico" type="button" id="bouton-sortie" aria-label="Se déconnecter"><svg aria-hidden="true"><use href="#a-sortie"/></svg></button>
       </div>
     </header>

@@ -1,0 +1,18 @@
+# Configuration Netlify du TABLEAU DE BORD (site séparé de la boutique)
+# Dans Netlify : Base directory = tableau-de-bord
+# Le catalogue est copié depuis la boutique pour le mode démonstration.
+
+[build]
+  publish = "."
+  command = "if [ -f ../js/catalogue.js ]; then cp ../js/catalogue.js catalogue.js; fi"
+
+# Jamais dans les moteurs de recherche, jamais en cache, jamais dans un cadre
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "no-store"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

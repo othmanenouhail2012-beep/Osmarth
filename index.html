@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Osmart — Carafe filtrante au Maroc | L'eau pure, chez vous</title>
+  <meta name="description" content="Osmart, la carafe filtrante qui réduit le chlore, le calcaire et les impuretés de l'eau du robinet. Livraison gratuite partout au Maroc et paiement à la livraison.">
+  <meta name="theme-color" content="#136b92">
+  <!-- [À REMPLACER] Remplacez https://www.osmart.ma par votre vrai nom de domaine (ici et dans les balises Open Graph) -->
+  <link rel="canonical" href="https://www.osmart.ma/">
+
+  <!-- Partage sur WhatsApp / Facebook (Open Graph) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_MA">
+  <meta property="og:site_name" content="Osmart">
+  <meta property="og:title" content="Osmart — L'eau pure, chez vous">
+  <meta property="og:description" content="La carafe filtrante qui rend l'eau du robinet bonne à boire. Livraison gratuite partout au Maroc, paiement à la livraison.">
+  <meta property="og:url" content="https://www.osmart.ma/">
+  <meta property="og:image" content="https://www.osmart.ma/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Carafe filtrante Osmart — L'eau pure, chez vous">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon (créé à partir du « O » du logo) -->
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Polices Google Fonts : Outfit (titres) et Manrope (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap">
+
+  <link rel="preload" as="image" href="images/carafe-osmart-hero.webp" imagesrcset="images/carafe-osmart-hero-sm.webp 420w, images/carafe-osmart-hero.webp 572w" imagesizes="(min-width: 960px) 460px, 80vw">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add("js");</script>
+  <script src="js/water-ripple-button.js" defer></script>
+  <script src="js/caustics.js" defer></script>
+  <script src="js/main.js" defer></script>
+
+  <!-- Données structurées pour Google (pensez à mettre à jour le prix ici aussi) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "Osmart",
+        "slogan": "L'eau pure, chez vous",
+        "url": "https://www.osmart.ma/",
+        "logo": "https://www.osmart.ma/images/icon-512.png",
+        "areaServed": "MA"
+      },
+      {
+        "@type": "Product",
+        "name": "Carafe filtrante Osmart",
+        "brand": { "@type": "Brand", "name": "Osmart" },
+        "image": "https://www.osmart.ma/images/carafe-osmart-produit.webp",
+        "description": "Carafe filtrante qui réduit le chlore, le calcaire et les impuretés de l'eau du robinet.",
+        "offers": {
+          "@type": "Offer",
+          "price": "299",
+          "priceCurrency": "MAD",
+          "availability": "https://schema.org/InStock",
+          "url": "https://www.osmart.ma/produits.html"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="lien-evitement" href="#contenu">Aller au contenu</a>
+
+  <!-- ===== SPRITE D'ICÔNES (identique sur toutes les pages) ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-camion" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-bouclier" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-billets" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+    <symbol id="i-goutte" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+    <symbol id="i-fiole" viewBox="0 0 24 24"><path d="M10 2v7.53a2 2 0 0 1-.21.9L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.07-10.12a2 2 0 0 1-.21-.9V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+    <symbol id="i-couches" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-particules" viewBox="0 0 24 24"><circle cx="7" cy="7" r="2.5"/><circle cx="16.5" cy="5.5" r="1.5"/><circle cx="17" cy="15" r="3"/><circle cx="8" cy="17" r="1.8"/><circle cx="12" cy="11" r="1"/></symbol>
+    <symbol id="i-grimace" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><path d="M9 9h.01M15 9h.01"/></symbol>
+    <symbol id="i-entonnoir" viewBox="0 0 24 24"><path d="M22 3H2l8 9.46V19l4 2v-8.54z"/></symbol>
+    <symbol id="i-verre" viewBox="0 0 24 24"><path d="M5 3h14l-1.6 17.2a2 2 0 0 1-2 1.8H8.6a2 2 0 0 1-2-1.8z"/><path d="M6 10c2 1 4 1 6 0s4-1 6 0"/></symbol>
+    <symbol id="i-coeur" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+    <symbol id="i-etincelle" viewBox="0 0 24 24"><path d="M12 3l1.9 5.6 5.6 1.9-5.6 1.9L12 18l-1.9-5.6-5.6-1.9 5.6-1.9z"/><path d="M19 3v4M17 5h4M5 17v4M3 19h4"/></symbol>
+    <symbol id="i-pieces" viewBox="0 0 24 24"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></symbol>
+    <symbol id="i-feuille" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="i-cle" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-recharge" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.99-5.54 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.54 20.19 4 14.99 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-etoile" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+    <symbol id="i-coche" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-croix" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-tiret" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-g" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-d" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-loupe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/></symbol>
+    <symbol id="i-colis" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></symbol>
+  </svg>
+  <!-- ===== FIN SPRITE ===== -->
+
+  <!-- ===== EN-TÊTE (identique sur toutes les pages) ===== -->
+  <aside class="bandeau-promo" aria-label="Offre en cours">
+    <p class="conteneur bandeau-promo__inner" style="margin:0">
+      <svg class="ico" aria-hidden="true"><use href="#i-camion"/></svg>
+      <span>Livraison gratuite partout au Maroc</span>
+      <span class="bandeau-promo__extra">· Paiement à la livraison</span>
+    </p>
+  </aside>
+
+  <header class="entete">
+    <div class="conteneur entete__inner">
+      <a class="logo" href="index.html">
+        <svg class="logo__o" viewBox="0 0 64 64" aria-hidden="true"><path d="M51.05 21A22 22 0 1 1 37.69 10.75"/></svg>
+        <span aria-hidden="true">smart</span><span class="sr-only">Osmart — retour à l'accueil</span>
+      </a>
+
+      <nav class="nav" id="menu-principal" aria-label="Navigation principale">
+        <ul class="nav__liens">
+          <li><a class="nav__lien" href="index.html" aria-current="page">Accueil</a></li>
+          <li><a class="nav__lien" href="produits.html">Produits</a></li>
+          <li><a class="nav__lien" href="#solution">Comment ça marche</a></li>
+          <li><a class="nav__lien" href="#avis">Avis</a></li>
+          <li><a class="nav__lien" href="#faq">FAQ</a></li>
+          <li><a class="nav__lien" href="contact.html">Contact</a></li>
+        </ul>
+        <a class="btn btn--whatsapp btn--bloc nav__cta-mobile" href="https://wa.me/212612345678" data-wa>
+          <svg class="ico ico--plein" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+          Une question ? WhatsApp
+        </a>
+      </nav>
+
+      <div class="entete__actions">
+        <a class="btn btn--primaire btn--petit entete__commander" href="contact.html#commande">Commander</a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <span class="burger__barres" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <!-- ===== FIN EN-TÊTE ===== -->
+
+  <main id="contenu">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="accueil" aria-labelledby="hero-titre">
+      <div class="zellige zellige--fondu" aria-hidden="true"></div>
+      <div class="conteneur hero__grille">
+        <div class="hero__texte reveal">
+          <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Carafe filtrante · Livrée partout au Maroc</p>
+          <h1 id="hero-titre">L'eau pure, <span class="texte-degrade">chez vous.</span></h1>
+          <p class="hero__sous-titre">Fini les packs de bouteilles à porter. La carafe Osmart filtre l'eau du robinet et réduit le chlore, le calcaire et les impuretés&nbsp;: une eau fraîche et légère pour toute la famille, pour quelques centimes le litre.</p>
+          <div class="hero__actions">
+            <a class="ui-water-btn" data-water data-size="lg" href="contact.html#commande">
+              Commander maintenant
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a class="btn btn--secondaire" href="#probleme">Découvrir</a>
+          </div>
+          <ul class="badges-confiance">
+            <li class="badge-confiance verre"><svg class="ico" aria-hidden="true"><use href="#i-bouclier"/></svg>Garantie 2&nbsp;ans</li>
+            <li class="badge-confiance verre"><svg class="ico" aria-hidden="true"><use href="#i-camion"/></svg>Livraison gratuite</li>
+            <li class="badge-confiance verre"><svg class="ico" aria-hidden="true"><use href="#i-billets"/></svg>Paiement à la livraison</li>
+          </ul>
+        </div>
+
+        <div class="hero__visuel reveal" style="--delai-reveal:150ms">
+          <div class="arche-cadre">
+            <div class="arche hero__arche">
+              <img src="images/carafe-osmart-hero.webp"
+                   srcset="images/carafe-osmart-hero-sm.webp 420w, images/carafe-osmart-hero.webp 572w"
+                   sizes="(min-width: 960px) 460px, 80vw"
+                   width="572" height="914" fetchpriority="high"
+                   alt="Carafe filtrante Osmart remplie d'eau, avec sa cartouche visible, entourée d'éclaboussures">
+              <div class="bulles" aria-hidden="true">
+                <span style="--x:14%;--taille:10px;--duree:9s;--delai:-1s"></span>
+                <span style="--x:32%;--taille:6px;--duree:7s;--delai:-4s"></span>
+                <span style="--x:58%;--taille:12px;--duree:11s;--delai:-6s"></span>
+                <span style="--x:76%;--taille:7px;--duree:8s;--delai:-2s"></span>
+                <span style="--x:88%;--taille:9px;--duree:10s;--delai:-8s"></span>
+              </div>
+            </div>
+          </div>
+          <div class="carte-flottante carte-flottante--prix verre">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-pieces"/></svg></span>
+            <div>
+              <strong><span data-prix="carafe">299</span>&nbsp;MAD</strong>
+              <span>au lieu de <s data-prix-barre="carafe">399&nbsp;MAD</s></span>
+            </div>
+          </div>
+          <div class="carte-flottante carte-flottante--eco verre">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-feuille"/></svg></span>
+            <div>
+              <strong>−520 bouteilles</strong>
+              <span>de plastique par an<br>(10 par semaine)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="vagues" aria-hidden="true">
+        <div class="vagues__couche vagues__couche--1"></div>
+        <div class="vagues__couche vagues__couche--2"></div>
+        <div class="vagues__couche vagues__couche--3"></div>
+      </div>
+    </section>
+
+    <!-- ================= LE PROBLÈME ================= -->
+    <section class="section" id="probleme" aria-labelledby="probleme-titre">
+      <div class="conteneur">
+        <div class="section-entete reveal">
+          <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Le problème</p>
+          <h2 id="probleme-titre">L'eau du robinet est potable… mais pas toujours agréable</h2>
+          <p>Au Maroc, l'eau du réseau est traitée et contrôlée. Mais entre le chlore utilisé pour la désinfecter, le calcaire naturellement présent et l'état de certaines canalisations, son goût pousse beaucoup de familles à acheter de l'eau en bouteille.</p>
+        </div>
+        <div class="grille-probleme" data-cascade>
+          <article class="carte-probleme">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-fiole"/></svg></span>
+            <div>
+              <h3>Le chlore</h3>
+              <p>Indispensable pour désinfecter l'eau, il laisse un goût et une odeur «&nbsp;de piscine&nbsp;», surtout dans le thé et le café.</p>
+            </div>
+          </article>
+          <article class="carte-probleme">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-couches"/></svg></span>
+            <div>
+              <h3>Le calcaire</h3>
+              <p>Il entartre la bouilloire, trouble le thé à la menthe et laisse des traces blanches sur les verres.</p>
+            </div>
+          </article>
+          <article class="carte-probleme">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-particules"/></svg></span>
+            <div>
+              <h3>Les impuretés</h3>
+              <p>Sable, particules ou rouille de vieilles canalisations peuvent arriver jusqu'à votre verre.</p>
+            </div>
+          </article>
+          <article class="carte-probleme">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-grimace"/></svg></span>
+            <div>
+              <h3>Le mauvais goût</h3>
+              <p>Résultat&nbsp;: on boit moins d'eau, ou on dépense chaque mois des centaines de dirhams en bouteilles.</p>
+            </div>
+          </article>
+        </div>
+        <p class="probleme__chute reveal">Et si l'eau de votre robinet devenait simplement… <span class="texte-degrade">bonne&nbsp;?</span></p>
+      </div>
+    </section>
+
+    <!-- ================= LA SOLUTION / COMMENT ÇA MARCHE ================= -->
+    <section class="section section--glace" id="solution" aria-labelledby="solution-titre">
+      <div class="zellige zellige--fondu" aria-hidden="true"></div>
+      <div class="conteneur solution__grille">
+        <div class="solution__visuel reveal">
+          <div class="arche-cadre">
+            <div class="arche">
+              <img src="images/carafe-osmart-versee-sm.webp"
+                   srcset="images/carafe-osmart-versee-sm.webp 600w, images/carafe-osmart-versee.webp 1024w"
+                   sizes="(min-width: 960px) 440px, 90vw"
+                   width="600" height="600" loading="lazy" decoding="async"
+                   alt="Eau filtrée versée depuis la carafe Osmart dans un verre en cristal">
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="section-entete section-entete--gauche reveal">
+            <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Comment ça marche</p>
+            <h2 id="solution-titre">Du robinet à votre verre, en quelques minutes</h2>
+            <p>La cartouche Osmart réunit plusieurs couches filtrantes. Vous versez l'eau, la gravité fait le reste&nbsp;: ni électricité, ni installation.</p>
+          </div>
+          <ol class="etapes" data-cascade>
+            <li class="etape">
+              <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-verre"/></svg></span>
+              <div>
+                <span class="etape__num">Étape 1</span>
+                <h3>Versez l'eau du robinet</h3>
+                <p>Remplissez le réservoir supérieur directement au robinet, en quelques secondes.</p>
+              </div>
+            </li>
+            <li class="etape">
+              <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-entonnoir"/></svg></span>
+              <div>
+                <span class="etape__num">Étape 2</span>
+                <h3>Le micro-filtre retient les particules</h3>
+                <p>Une première barrière arrête les impuretés visibles&nbsp;: sable, dépôts, rouille.</p>
+              </div>
+            </li>
+            <li class="etape">
+              <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-etincelle"/></svg></span>
+              <div>
+                <span class="etape__num">Étape 3</span>
+                <h3>Le charbon actif réduit le chlore</h3>
+                <p>Il capte le chlore et les odeurs pour une eau au goût neutre et agréable.</p>
+              </div>
+            </li>
+            <li class="etape">
+              <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-couches"/></svg></span>
+              <div>
+                <span class="etape__num">Étape 4</span>
+                <h3>La résine réduit le calcaire</h3>
+                <p>Un thé plus clair, une bouilloire sans tartre et une eau plus douce.</p>
+              </div>
+            </li>
+            <li class="etape">
+              <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg></span>
+              <div>
+                <span class="etape__num">Étape 5</span>
+                <h3>Servez bien frais</h3>
+                <p>L'eau filtrée est prête en quelques minutes. Gardez la carafe au réfrigérateur.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AVANTAGES ================= -->
+    <section class="section" id="avantages" aria-labelledby="avantages-titre">
+      <div class="conteneur">
+        <div class="section-entete reveal">
+          <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Avantages</p>
+          <h2 id="avantages-titre">Tout ce que vous gagnez avec Osmart</h2>
+          <p>Une seule carafe, six bonnes raisons de ne plus porter de packs d'eau.</p>
+        </div>
+        <div class="grille-avantages" data-cascade>
+          <article class="carte-avantage">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-coeur"/></svg></span>
+            <h3>Santé</h3>
+            <p>Une eau plus agréable donne envie de boire davantage&nbsp;: un geste simple pour bien s'hydrater, petits et grands.</p>
+          </article>
+          <article class="carte-avantage">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-etincelle"/></svg></span>
+            <h3>Goût</h3>
+            <p>Moins de chlore et de calcaire&nbsp;: l'eau, le thé à la menthe et le café retrouvent un goût net.</p>
+          </article>
+          <article class="carte-avantage">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-pieces"/></svg></span>
+            <h3>Économies</h3>
+            <p>Quelques centimes le litre au lieu de plusieurs dirhams pour l'eau en bouteille. <a href="#calculateur">Calculez vos économies</a>.</p>
+          </article>
+          <article class="carte-avantage">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-feuille"/></svg></span>
+            <h3>Écologie</h3>
+            <p>Des centaines de bouteilles en plastique en moins chaque année pour votre foyer.</p>
+          </article>
+          <article class="carte-avantage">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-cle"/></svg></span>
+            <h3>Installation facile</h3>
+            <p>Aucun outil, aucun plombier. Rincez la cartouche, placez-la, c'est prêt.</p>
+          </article>
+          <article class="carte-avantage">
+            <span class="pastille-ico"><svg class="ico" aria-hidden="true"><use href="#i-recharge"/></svg></span>
+            <h3>Entretien simple</h3>
+            <p>Une cartouche par mois environ, qui se change en 10&nbsp;secondes. Le couvercle vous rappelle la date.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= BANDEAU LIFESTYLE ================= -->
+    <section class="section" style="padding-top:0" aria-labelledby="famille-titre">
+      <div class="conteneur">
+        <div class="bandeau-famille reveal">
+          <img src="images/famille-osmart-sm.webp"
+               srcset="images/famille-osmart-sm.webp 760w, images/famille-osmart.webp 1344w"
+               sizes="(min-width: 1200px) 1140px, 100vw"
+               width="760" height="428" loading="lazy" decoding="async"
+               alt="Une mère et son fils versent de l'eau filtrée Osmart dans un verre, dans une cuisine marocaine aux zelliges turquoise">
+          <div class="bandeau-famille__carte verre">
+            <h2 id="famille-titre">Une eau que toute la famille adore</h2>
+            <p>Au petit-déjeuner, pour le thé ou dans la gourde de l'école&nbsp;: l'eau filtrée Osmart est toujours prête, bien fraîche, au réfrigérateur.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CALCULATEUR D'ÉCONOMIES ================= -->
+    <section class="calculateur" id="calculateur" aria-labelledby="calc-titre">
+      <div class="calculateur__fond" aria-hidden="true">
+        <img src="images/verre-eau-marbre-sm.webp"
+             srcset="images/verre-eau-marbre-sm.webp 800w, images/verre-eau-marbre.webp 1600w"
+             sizes="100vw" width="800" height="450" loading="lazy" decoding="async" alt="">
+      </div>
+      <div class="conteneur calculateur__grille">
+        <div class="calc-texte reveal">
+          <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Calculateur d'économies</p>
+          <h2 id="calc-titre">Combien vous coûte vraiment l'eau en bouteille&nbsp;?</h2>
+          <p>Indiquez combien de bouteilles votre foyer achète chaque semaine&nbsp;: nous calculons ce que vous dépensez sur un an, et ce que vous économisez avec Osmart.</p>
+          <ul class="liste-coches">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Carafe et cartouches de rechange incluses dans le calcul</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Basé sur 150&nbsp;litres filtrés par cartouche</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Livraison gratuite, aucun frais caché</li>
+          </ul>
+        </div>
+
+        <div class="calc-carte verre reveal" role="group" aria-labelledby="calc-titre">
+          <div class="calc-champ">
+            <label for="calc-bouteilles">Bouteilles achetées par semaine <output class="calc-valeur" id="calc-bouteilles-valeur" for="calc-bouteilles">10</output></label>
+            <input class="curseur" type="range" id="calc-bouteilles" min="1" max="40" step="1" value="10">
+          </div>
+          <div class="calc-ligne calc-champ">
+            <div class="champ">
+              <label for="calc-format">Format</label>
+              <select id="calc-format">
+                <option value="1.5" data-litres="1.5" data-prix="6" selected>1,5 litre</option>
+                <option value="5" data-litres="5" data-prix="14">5 litres</option>
+                <option value="0.5" data-litres="0.5" data-prix="3">0,5 litre</option>
+              </select>
+            </div>
+            <div class="champ">
+              <label for="calc-prix">Prix (MAD)</label>
+              <input id="calc-prix" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="6">
+            </div>
+          </div>
+          <div class="calc-resultats">
+            <div class="calc-resultat calc-resultat--principal">
+              <span>Vous économisez chaque année</span>
+              <strong id="calc-economie">2&nbsp;573&nbsp;MAD</strong>
+            </div>
+            <div class="calc-resultat"><span>Dépense en bouteilles / an</span><strong id="calc-depense">3&nbsp;120&nbsp;MAD</strong></div>
+            <div class="calc-resultat"><span>Coût Osmart la 1<sup>re</sup> année</span><strong id="calc-osmart">547&nbsp;MAD</strong></div>
+            <div class="calc-resultat"><span>Bouteilles en plastique évitées</span><strong id="calc-plastique">520</strong></div>
+          </div>
+          <p class="sr-only" id="calc-annonce" aria-live="polite"></p>
+          <p class="calc-note">Estimation indicative&nbsp;: carafe + cartouches nécessaires pour filtrer le même volume d'eau. Les années suivantes, seules les cartouches sont à prévoir.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COMPARAISON ================= -->
+    <section class="section" id="comparaison" aria-labelledby="comparaison-titre">
+      <div class="conteneur">
+        <div class="section-entete reveal">
+          <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Comparaison</p>
+          <h2 id="comparaison-titre">Osmart, bouteille ou robinet&nbsp;?</h2>
+          <p>Le meilleur des deux mondes&nbsp;: le goût de l'eau en bouteille, au prix de l'eau du robinet.</p>
+        </div>
+        <div class="tableau-defilant reveal" tabindex="0" role="region" aria-label="Tableau comparatif Osmart, eau en bouteille et eau du robinet">
+          <!-- [VALEURS D'EXEMPLE] Coût au litre calculé avec les prix d'exemple : à ajuster -->
+          <table class="tableau-comparaison">
+            <caption class="sr-only">Comparaison entre la carafe Osmart, l'eau en bouteille et l'eau du robinet</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="sr-only">Critère</span></th>
+                <th scope="col" class="col-osmart">Osmart</th>
+                <th scope="col">Eau en bouteille</th>
+                <th scope="col">Eau du robinet</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Coût par litre</th>
+                <td class="col-osmart">≈&nbsp;0,33&nbsp;MAD</td>
+                <td>≈&nbsp;4&nbsp;MAD</td>
+                <td>&lt;&nbsp;0,01&nbsp;MAD</td>
+              </tr>
+              <tr>
+                <th scope="row">Goût</th>
+                <td class="col-osmart"><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Net et léger</span></td>
+                <td><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Bon</span></td>
+                <td><span class="etat etat--non"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg>Goût de chlore</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Calcaire</th>
+                <td class="col-osmart"><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Réduit</span></td>
+                <td><span class="etat etat--moyen"><svg class="ico" aria-hidden="true"><use href="#i-tiret"/></svg>Variable</span></td>
+                <td><span class="etat etat--non"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg>Présent</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Déchets plastique</th>
+                <td class="col-osmart"><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>1 cartouche / mois</span></td>
+                <td><span class="etat etat--non"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg>Des centaines / an</span></td>
+                <td><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Aucun</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Packs à porter</th>
+                <td class="col-osmart"><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Aucun</span></td>
+                <td><span class="etat etat--non"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg>Lourds, chaque semaine</span></td>
+                <td><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Aucun</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Impuretés des canalisations</th>
+                <td class="col-osmart"><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Réduites</span></td>
+                <td><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Aucune</span></td>
+                <td><span class="etat etat--non"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg>Possibles</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Disponibilité</th>
+                <td class="col-osmart"><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Toujours au frigo</span></td>
+                <td><span class="etat etat--moyen"><svg class="ico" aria-hidden="true"><use href="#i-tiret"/></svg>À racheter</span></td>
+                <td><span class="etat etat--oui"><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Illimitée</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALERIE ================= -->
+    <section class="section section--glace" id="galerie" aria-labelledby="galerie-titre">
+      <div class="conteneur">
+        <div class="section-entete reveal">
+          <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Galerie</p>
+          <h2 id="galerie-titre">Osmart, au quotidien</h2>
+          <p>Touchez une photo pour l'agrandir.</p>
+        </div>
+        <div class="galerie" data-cascade>
+          <a class="galerie__item galerie__item--large" href="images/famille-osmart.webp" data-legende="Toute la famille profite d'une eau filtrée">
+            <img src="images/famille-osmart-sm.webp" width="760" height="428" loading="lazy" decoding="async" style="object-position:45% center"
+                 alt="Mère et enfant servant de l'eau filtrée avec la carafe Osmart dans une cuisine marocaine">
+            <span class="galerie__loupe" aria-hidden="true"><svg class="ico"><use href="#i-loupe"/></svg></span>
+          </a>
+          <a class="galerie__item" href="images/carafe-osmart-hero.webp" data-legende="La carafe filtrante Osmart">
+            <img src="images/carafe-osmart-hero-sm.webp" width="420" height="671" loading="lazy" decoding="async" style="object-position:center 40%"
+                 alt="Carafe Osmart pleine d'eau sur fond bleu clair, avec des éclaboussures">
+            <span class="galerie__loupe" aria-hidden="true"><svg class="ico"><use href="#i-loupe"/></svg></span>
+          </a>
+          <a class="galerie__item" href="images/carafe-osmart-versee.webp" data-legende="Une eau limpide, prête à boire">
+            <img src="images/carafe-osmart-versee-sm.webp" width="600" height="600" loading="lazy" decoding="async"
+                 alt="Eau filtrée versée depuis la carafe Osmart dans un verre">
+            <span class="galerie__loupe" aria-hidden="true"><svg class="ico"><use href="#i-loupe"/></svg></span>
+          </a>
+          <a class="galerie__item" href="images/carafe-osmart-produit.webp" data-legende="Design épuré, cartouche visible">
+            <img src="images/carafe-osmart-produit.webp" width="512" height="512" loading="lazy" decoding="async"
+                 alt="Carafe filtrante Osmart sur fond blanc">
+            <span class="galerie__loupe" aria-hidden="true"><svg class="ico"><use href="#i-loupe"/></svg></span>
+          </a>
+          <a class="galerie__item" href="images/carafe-osmart-cuisine.webp" data-legende="Remplie au robinet, en quelques secondes">
+            <img src="images/carafe-osmart-cuisine.webp" width="512" height="288" loading="lazy" decoding="async" style="object-position:65% center"
+                 alt="Carafe Osmart posée près de l'évier, avec de l'eau qui éclabousse">
+            <span class="galerie__loupe" aria-hidden="true"><svg class="ico"><use href="#i-loupe"/></svg></span>
+          </a>
+          <a class="galerie__item" href="images/verre-eau-marbre.webp" data-legende="Une eau pure, chez vous">
+            <img src="images/verre-eau-marbre-sm.webp" width="800" height="450" loading="lazy" decoding="async" style="object-position:22% center"
+                 alt="Verre d'eau fraîche posé sur un plan de travail en marbre">
+            <span class="galerie__loupe" aria-hidden="true"><svg class="ico"><use href="#i-loupe"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CARACTÉRISTIQUES TECHNIQUES ================= -->
+    <section class="section" id="caracteristiques" aria-labelledby="specs-titre">
+      <div class="conteneur specs__grille">
+        <div class="specs__visuel reveal">
+          <img src="images/carafe-osmart-produit.webp" width="512" height="512" loading="lazy" decoding="async"
+               alt="Carafe filtrante Osmart vue de face">
+        </div>
+        <div>
+          <div class="section-entete section-entete--gauche reveal">
+            <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Caractéristiques</p>
+            <h2 id="specs-titre">Fiche technique</h2>
+            <p>Tout ce qu'il faut savoir sur la carafe filtrante Osmart.</p>
+          </div>
+          <!-- [VALEURS D'EXEMPLE] Remplacez ces caractéristiques par celles de votre fournisseur -->
+          <dl class="liste-specs reveal">
+            <div><dt>Capacité totale</dt><dd>3,5 litres</dd></div>
+            <div><dt>Eau filtrée</dt><dd>2 litres par remplissage</dd></div>
+            <div><dt>Filtration</dt><dd>Micro-filtre + charbon actif + résine anti-calcaire</dd></div>
+            <div><dt>Durée d'une cartouche</dt><dd>150 litres (≈ 1 mois)</dd></div>
+            <div><dt>Vitesse de filtration</dt><dd>≈ 1 litre en 4 minutes</dd></div>
+            <div><dt>Matériaux</dt><dd>Plastique alimentaire sans BPA</dd></div>
+            <div><dt>Dimensions</dt><dd>27 × 11 × 26 cm</dd></div>
+            <div><dt>Poids à vide</dt><dd>0,9 kg</dd></div>
+            <div><dt>Entretien</dt><dd>Carafe et couvercle lavables (hors cartouche)</dd></div>
+            <div><dt>Garantie</dt><dd>2 ans</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AVIS CLIENTS ================= -->
+    <section class="section section--aqua" id="avis" aria-labelledby="avis-titre">
+      <div class="zellige zellige--fondu" aria-hidden="true"></div>
+      <div class="conteneur">
+        <div class="section-entete reveal">
+          <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Avis clients</p>
+          <h2 id="avis-titre">Ils ont adopté l'eau pure</h2>
+          <p>Ce que nos clients disent de leur carafe Osmart.</p>
+        </div>
+        <!-- ⚠️ AVIS D'EXEMPLE — À REMPLACER par de vrais avis clients avant la mise en ligne
+             (avec l'accord des clients). Ne publiez pas de faux avis. -->
+        <div class="grille-avis" data-cascade>
+          <figure class="carte-avis">
+            <div class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg></div>
+            <blockquote><p>«&nbsp;On achetait 3 packs par semaine. Depuis la carafe, plus rien à porter et le thé a enfin un goût net. Les enfants boivent plus d'eau.&nbsp;»</p></blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">S</span><div><strong>Salma B.</strong><span>Casablanca</span></div></figcaption>
+          </figure>
+          <figure class="carte-avis">
+            <div class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg></div>
+            <blockquote><p>«&nbsp;Livraison rapide à Rabat, paiement à la réception, aucun souci. L'odeur de chlore a complètement disparu.&nbsp;»</p></blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">Y</span><div><strong>Youssef E.</strong><span>Rabat</span></div></figcaption>
+          </figure>
+          <figure class="carte-avis">
+            <div class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg></div>
+            <blockquote><p>«&nbsp;À Marrakech l'eau est très calcaire. Ma bouilloire ne s'entartre presque plus, et la carafe tient parfaitement dans la porte du frigo.&nbsp;»</p></blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">K</span><div><strong>Khadija A.</strong><span>Marrakech</span></div></figcaption>
+          </figure>
+          <figure class="carte-avis">
+            <div class="etoiles" role="img" aria-label="4 étoiles sur 5"><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein" style="opacity:.25"><use href="#i-etoile"/></svg></div>
+            <blockquote><p>«&nbsp;Très bon produit, simple à utiliser. Le service client m'a expliqué le changement de cartouche sur WhatsApp en deux minutes.&nbsp;»</p></blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">M</span><div><strong>Mehdi L.</strong><span>Tanger</span></div></figcaption>
+          </figure>
+          <figure class="carte-avis">
+            <div class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg></div>
+            <blockquote><p>«&nbsp;J'ai pris le pack complet&nbsp;: 7 mois de cartouches, je suis tranquille. On a fait le calcul, on économise plus de 200 dirhams par mois.&nbsp;»</p></blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">N</span><div><strong>Nadia R.</strong><span>Agadir</span></div></figcaption>
+          </figure>
+          <figure class="carte-avis">
+            <div class="etoiles" role="img" aria-label="5 étoiles sur 5"><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg><svg class="ico ico--plein"><use href="#i-etoile"/></svg></div>
+            <blockquote><p>«&nbsp;Belle carafe, elle a sa place sur la table. Mes parents en ont commandé une aussi après avoir goûté l'eau chez nous.&nbsp;»</p></blockquote>
+            <figcaption><span class="avatar" aria-hidden="true">O</span><div><strong>Omar T.</strong><span>Fès</span></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OFFRE ================= -->
+    <section class="section offre" id="offre" aria-labelledby="offre-titre">
+      <div class="zellige" aria-hidden="true"></div>
+      <div class="conteneur offre__grille">
+        <div class="offre__texte reveal">
+          <p class="sur-titre sur-titre--clair"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Offre de lancement</p>
+          <h2 id="offre-titre">Votre carafe Osmart à <span data-prix="carafe">299</span>&nbsp;MAD</h2>
+          <p>Profitez du prix de lancement et commencez dès cette semaine à boire une eau pure, sans porter un seul pack.</p>
+          <ul class="reassurance">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-camion"/></svg><span><strong>Livraison gratuite</strong> partout au Maroc</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-billets"/></svg><span><strong>Paiement à la livraison</strong>, en espèces</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-bouclier"/></svg><span><strong>Garantie 2 ans</strong> sur la carafe</span></li>
+            <li><svg class="ico ico--plein" aria-hidden="true"><use href="#i-whatsapp"/></svg><span><strong>Conseils et suivi</strong> sur WhatsApp</span></li>
+          </ul>
+        </div>
+
+        <div class="offre-carte reveal" style="--delai-reveal:120ms">
+          <span class="offre-carte__badge" data-remise="carafe">-25&nbsp;%</span>
+          <div class="offre-carte__entete">
+            <img src="images/carafe-osmart-produit.webp" width="512" height="512" loading="lazy" decoding="async" alt="Carafe filtrante Osmart">
+            <div>
+              <h3>Carafe filtrante Osmart</h3>
+              <p>3,5 L · cartouche incluse</p>
+            </div>
+          </div>
+          <div class="prix">
+            <span class="prix__actuel"><span data-prix="carafe">299</span> <span class="prix__devise">MAD</span></span>
+            <s class="prix__barre" data-prix-barre="carafe">399&nbsp;MAD</s>
+            <span class="prix__mention">Livraison offerte · Paiement à la livraison</span>
+          </div>
+          <ul class="liste-coches">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>1 carafe filtrante Osmart 3,5&nbsp;L</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>1 cartouche filtrante (≈&nbsp;1 mois d'eau pure)</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Guide de démarrage illustré</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg>Garantie 2&nbsp;ans</li>
+          </ul>
+          <div class="compte-a-rebours" data-compte-a-rebours>
+            <p class="compte-a-rebours__titre"><svg class="ico" aria-hidden="true"><use href="#i-horloge"/></svg>L'offre se termine dans</p>
+            <div class="compte-a-rebours__cases" role="timer" aria-live="off">
+              <div class="compte-a-rebours__case"><strong data-unite="jours">00</strong><span>jours</span></div>
+              <div class="compte-a-rebours__case"><strong data-unite="heures">00</strong><span>heures</span></div>
+              <div class="compte-a-rebours__case"><strong data-unite="minutes">00</strong><span>min</span></div>
+              <div class="compte-a-rebours__case"><strong data-unite="secondes">00</strong><span>sec</span></div>
+            </div>
+          </div>
+          <div class="offre-carte__actions">
+            <a class="ui-water-btn ui-water-btn--bloc" data-water data-size="lg" href="contact.html?produit=carafe#commande">Commander maintenant</a>
+            <a class="btn btn--whatsapp btn--bloc" href="https://wa.me/212612345678" data-wa="Bonjour Osmart, je souhaite commander la carafe filtrante au prix de lancement.">
+              <svg class="ico ico--plein" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Commander sur WhatsApp
+            </a>
+          </div>
+          <p class="offre-carte__garantie"><svg class="ico" aria-hidden="true"><use href="#i-bouclier"/></svg>Vous payez seulement à la réception</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="section" id="faq" aria-labelledby="faq-titre">
+      <div class="conteneur">
+        <div class="section-entete reveal">
+          <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>FAQ</p>
+          <h2 id="faq-titre">Vos questions, nos réponses</h2>
+          <p>Vous ne trouvez pas votre réponse&nbsp;? <a href="https://wa.me/212612345678" data-wa="Bonjour Osmart, j'ai une question :">Écrivez-nous sur WhatsApp</a>.</p>
+        </div>
+        <div class="faq reveal">
+          <div class="faq__item est-ouvert">
+            <h3><button class="faq__question" type="button" aria-expanded="true" aria-controls="faq-r1" id="faq-q1">Comment installer la carafe Osmart&nbsp;?<span class="faq__icone" aria-hidden="true"><svg class="ico"><use href="#i-chevron"/></svg></span></button></h3>
+            <div class="faq__reponse" id="faq-r1" role="region" aria-labelledby="faq-q1"><div><p>Aucune installation technique&nbsp;: rincez la carafe, faites tremper la cartouche une quinzaine de minutes dans l'eau, placez-la dans le réservoir, puis jetez les deux premiers remplissages. C'est prêt&nbsp;!</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-r2" id="faq-q2">Quand faut-il changer la cartouche&nbsp;?<span class="faq__icone" aria-hidden="true"><svg class="ico"><use href="#i-chevron"/></svg></span></button></h3>
+            <div class="faq__reponse" id="faq-r2" role="region" aria-labelledby="faq-q2"><div><p>Environ tous les mois, ou tous les 150&nbsp;litres. L'indicateur de date sur le couvercle vous aide à vous en souvenir. Une filtration plus lente ou un goût qui change sont aussi des signes qu'il est temps de la remplacer.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-r3" id="faq-q3">Quelle est la durée de vie de la carafe&nbsp;?<span class="faq__icone" aria-hidden="true"><svg class="ico"><use href="#i-chevron"/></svg></span></button></h3>
+            <div class="faq__reponse" id="faq-r3" role="region" aria-labelledby="faq-q3"><div><p>La carafe elle-même dure des années avec un entretien simple (lavage à l'eau savonneuse, hors cartouche). Seule la cartouche est à remplacer régulièrement. La carafe est garantie 2&nbsp;ans.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-r4" id="faq-q4">Où trouver des cartouches de rechange&nbsp;?<span class="faq__icone" aria-hidden="true"><svg class="ico"><use href="#i-chevron"/></svg></span></button></h3>
+            <div class="faq__reponse" id="faq-r4" role="region" aria-labelledby="faq-q4"><div><p>Directement chez nous&nbsp;: le lot de 3 cartouches est livré gratuitement partout au Maroc. Commandez-le sur la <a href="produits.html#cartouches">page Produits</a> ou par WhatsApp.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-r5" id="faq-q5">Livrez-vous dans ma ville&nbsp;?<span class="faq__icone" aria-hidden="true"><svg class="ico"><use href="#i-chevron"/></svg></span></button></h3>
+            <div class="faq__reponse" id="faq-r5" role="region" aria-labelledby="faq-q5"><div><p>Oui, nous livrons partout au Maroc&nbsp;: Casablanca, Rabat, Marrakech, Tanger, Fès, Agadir, Meknès, Oujda et toutes les autres villes. La livraison est gratuite et nous vous confirmons le délai sur WhatsApp au moment de la commande.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-r6" id="faq-q6">Comment se passe le paiement&nbsp;?<span class="faq__icone" aria-hidden="true"><svg class="ico"><use href="#i-chevron"/></svg></span></button></h3>
+            <div class="faq__reponse" id="faq-r6" role="region" aria-labelledby="faq-q6"><div><p>Vous payez à la livraison, en espèces, au moment où vous recevez votre colis. Aucune carte bancaire n'est demandée.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-r7" id="faq-q7">Quelle est la garantie&nbsp;?<span class="faq__icone" aria-hidden="true"><svg class="ico"><use href="#i-chevron"/></svg></span></button></h3>
+            <div class="faq__reponse" id="faq-r7" role="region" aria-labelledby="faq-q7"><div><p>La carafe est garantie 2&nbsp;ans contre les défauts de fabrication. En cas de souci, envoyez-nous une photo sur WhatsApp&nbsp;: nous trouvons une solution rapidement.</p></div></div>
+          </div>
+          <div class="faq__item">
+            <h3><button class="faq__question" type="button" aria-expanded="false" aria-controls="faq-r8" id="faq-q8">La carafe rend-elle potable n'importe quelle eau&nbsp;?<span class="faq__icone" aria-hidden="true"><svg class="ico"><use href="#i-chevron"/></svg></span></button></h3>
+            <div class="faq__reponse" id="faq-r8" role="region" aria-labelledby="faq-q8"><div><p>Non. La carafe Osmart améliore le goût de l'eau du robinet, déjà potable, en réduisant le chlore, le calcaire et certaines impuretés. Elle n'est pas conçue pour traiter une eau non potable (puits, citerne, source non contrôlée).</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= APPEL À L'ACTION FINAL (fond « caustiques ») ================= -->
+    <section class="cta-finale" data-caustiques aria-label="Commander votre carafe Osmart">
+      <canvas class="cta-finale__canvas" aria-hidden="true"></canvas>
+      <div class="conteneur cta-finale__contenu">
+        <p class="sur-titre"><svg class="ico" aria-hidden="true"><use href="#i-goutte"/></svg>Prêt pour l'eau pure&nbsp;?</p>
+        <h2 class="cta-finale__titre" id="cta-titre" data-caustique-titre>L'eau pure, chez vous.</h2>
+        <p>Commandez votre carafe Osmart aujourd'hui&nbsp;: livraison gratuite partout au Maroc et paiement à la livraison.</p>
+        <div class="cta-finale__actions">
+          <a class="ui-water-btn" data-water data-size="lg" data-shadow="box" href="contact.html#commande">Commander maintenant</a>
+          <a class="btn btn--blanc" data-shadow="box" href="https://wa.me/212612345678" data-wa style="min-height:58px">
+            <svg class="ico ico--plein" style="color:var(--c-whatsapp-fonce)" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+            Une question&nbsp;?
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== PIED DE PAGE (identique sur toutes les pages) ===== -->
+  <footer class="pied">
+    <div class="zellige" aria-hidden="true"></div>
+    <div class="conteneur">
+      <div class="pied__grille">
+        <div class="pied__marque">
+          <a class="logo logo--clair" href="index.html">
+            <svg class="logo__o" viewBox="0 0 64 64" aria-hidden="true"><path d="M51.05 21A22 22 0 1 1 37.69 10.75"/></svg>
+            <span aria-hidden="true">smart</span><span class="sr-only">Osmart — retour à l'accueil</span>
+          </a>
+          <p>L'eau pure, chez vous. Carafes filtrantes et cartouches livrées gratuitement partout au Maroc.</p>
+          <!-- [À REMPLACER] Liens vers vos réseaux sociaux -->
+          <ul class="reseaux">
+            <li><a href="https://www.instagram.com/osmart.ma" target="_blank" rel="noopener" aria-label="Osmart sur Instagram"><svg class="ico" aria-hidden="true"><use href="#i-instagram"/></svg></a></li>
+            <li><a href="https://www.tiktok.com/@osmart.ma" target="_blank" rel="noopener" aria-label="Osmart sur TikTok"><svg class="ico ico--plein" aria-hidden="true"><use href="#i-tiktok"/></svg></a></li>
+            <li><a href="https://www.facebook.com/osmart.ma" target="_blank" rel="noopener" aria-label="Osmart sur Facebook"><svg class="ico" aria-hidden="true"><use href="#i-facebook"/></svg></a></li>
+          </ul>
+        </div>
+        <nav aria-labelledby="pied-nav-titre">
+          <h2 id="pied-nav-titre">Navigation</h2>
+          <ul class="pied__liens">
+            <li><a href="index.html">Accueil</a></li>
+            <li><a href="produits.html">Produits</a></li>
+            <li><a href="#solution">Comment ça marche</a></li>
+            <li><a href="#avis">Avis</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h2>Nos produits</h2>
+          <ul class="pied__liens">
+            <li><a href="produits.html#carafe">Carafe filtrante</a></li>
+            <li><a href="produits.html#cartouches">Cartouches de rechange</a></li>
+            <li><a href="produits.html#pack">Pack installation</a></li>
+            <li><a href="contact.html#commande">Commander</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contact</h2>
+          <ul class="pied__liens pied__contact">
+            <li><svg class="ico ico--plein" aria-hidden="true"><use href="#i-whatsapp"/></svg><a href="https://wa.me/212612345678" data-wa data-tel-affiche>+212 6 12 34 56 78</a></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><a href="mailto:contact@osmart.ma" data-email data-email-texte>contact@osmart.ma</a></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Livraison partout au Maroc</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-billets"/></svg><span>Paiement à la livraison</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pied__bas">
+        <p>© <span data-annee>2026</span> Osmart. Tous droits réservés.</p>
+        <ul>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="mentions-legales.html#confidentialite">Confidentialité</a></li>
+          <li><a href="mentions-legales.html#cgv">Conditions de vente</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <aside aria-label="Contact rapide">
+    <a class="whatsapp-flottant" href="https://wa.me/212612345678" data-wa aria-label="Discuter avec Osmart sur WhatsApp">
+      <svg class="ico ico--plein" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+      <span class="whatsapp-flottant__bulle" aria-hidden="true">Une question&nbsp;?</span>
+    </a>
+  </aside>
+  <!-- ===== FIN PIED DE PAGE ===== -->
+
+  <!-- Visionneuse de la galerie -->
+  <dialog class="visionneuse" id="visionneuse" aria-label="Photo agrandie">
+    <figure class="visionneuse__figure">
+      <img class="visionneuse__img" alt="">
+      <figcaption class="visionneuse__legende"></figcaption>
+    </figure>
+    <button class="visionneuse__btn visionneuse__fermer" type="button" aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-croix"/></svg></button>
+    <button class="visionneuse__btn visionneuse__prec" type="button" aria-label="Photo précédente"><svg class="ico" aria-hidden="true"><use href="#i-chevron-g"/></svg></button>
+    <button class="visionneuse__btn visionneuse__suiv" type="button" aria-label="Photo suivante"><svg class="ico" aria-hidden="true"><use href="#i-chevron-d"/></svg></button>
+  </dialog>
+</body>
+</html>

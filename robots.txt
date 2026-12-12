@@ -1,0 +1,5 @@
+# [À REMPLACER] Remplacez www.osmart.ma par votre nom de domaine
+User-agent: *
+Allow: /
+
+Sitemap: https://www.osmart.ma/sitemap.xml

@@ -41,8 +41,8 @@ recherchez-les et remplacez-les aussi.
 | Numéro WhatsApp | `212612345678` | `CONFIG.whatsapp` + liens `https://wa.me/…` dans les 4 pages |
 | Email | `contact@osmart.ma` | `CONFIG.email` + pages |
 | Prix | 299 / 149 / 499 MAD (barrés 399 / 597) | `CONFIG.produits` + pages + données structurées (JSON-LD) de `index.html` |
-| Avis clients | 6 avis d'exemple | `index.html`, section `#avis` (commentaire « AVIS D'EXEMPLE ») |
-| Fiche technique | 3,5 L, 150 L par cartouche, etc. | `index.html`, section `#caracteristiques` |
+| Avis clients | 6 avis d'exemple | `index.html`, section `#avis` (commentaire « AVIS D'EXEMPLE ») ; supprimez ensuite la mention `note-exemple` |
+| Fiche technique | 3,5 L, 150 L par cartouche, etc. | `index.html`, section `#caracteristiques` ; supprimez ensuite la mention `note-exemple` |
 | Coût par litre | ≈ 0,33 / 4 / < 0,01 MAD | `index.html`, section `#comparaison` |
 | Réseaux sociaux | `instagram.com/osmart.ma`, etc. | pied de page des 4 pages |
 | Nom de domaine | `www.osmart.ma` | balises `canonical` et `og:` des pages, `robots.txt`, `sitemap.xml` |

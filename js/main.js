@@ -506,13 +506,26 @@
       lignes.push("", "Paiement à la livraison. Merci !");
 
       var url = lienWhatsApp(lignes.join("\n"));
-      statut.textContent = "Ouverture de WhatsApp… Il ne vous reste plus qu'à appuyer sur « Envoyer ».";
       // (pas d'option « noopener » ici : elle ferait toujours renvoyer null à window.open)
-      var fenetre = window.open(url, "_blank");
+      var fenetre = null;
+      try { fenetre = window.open(url, "_blank"); } catch (err) { fenetre = null; }
       if (fenetre) fenetre.opener = null;
-      // Si le navigateur bloque l'ouverture d'un nouvel onglet, on ouvre WhatsApp ici
-      else window.location.href = url;
+      afficherLienSecours(fenetre ? "Ouverture de WhatsApp… Il ne vous reste plus qu'à appuyer sur « Envoyer ». " : "Votre commande est prête. ", url, !fenetre);
     });
+
+    /* Message de confirmation + lien vers WhatsApp, toujours cliquable :
+       utile si le navigateur bloque l'ouverture automatique d'un nouvel onglet */
+    function afficherLienSecours(texte, url, bloque) {
+      statut.textContent = "";
+      statut.appendChild(document.createTextNode(texte));
+      var lien = document.createElement("a");
+      lien.href = url;
+      lien.target = "_blank";
+      lien.rel = "noopener";
+      lien.textContent = bloque ? "Ouvrir WhatsApp pour l'envoyer" : "WhatsApp ne s'est pas ouvert ? Cliquez ici";
+      statut.appendChild(lien);
+      if (bloque) lien.focus();
+    }
   }
 
   /* ========================================================================

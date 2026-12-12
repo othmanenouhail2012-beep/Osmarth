@@ -2651,6 +2651,24 @@ html:not(.js) .faq__reponse {
   display: none;
 }
 
+.formulaire__statut a {
+  display: block;
+  margin-top: 6px;
+  color: var(--c-whatsapp-fonce);
+}
+
+/* Petite mention « contenu d'exemple » (à retirer avec le contenu d'exemple) */
+.section-entete .note-exemple {
+  display: inline-block;
+  margin-top: 14px;
+  padding: 6px 14px;
+  border: 1px dashed #b7791f;
+  border-radius: var(--r-full);
+  background: #fff8e6;
+  color: #7a4f0e;
+  font-size: 0.85rem;
+}
+
 .contact__cote {
   display: grid;
   gap: 18px;

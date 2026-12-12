@@ -62,6 +62,7 @@
       {
         "@type": "Product",
         "name": "Carafe filtrante Osmart",
+        "sku": "carafe",
         "brand": { "@type": "Brand", "name": "Osmart" },
         "image": "https://osmart-boutique.netlify.app/images/carafe-osmart-produit.webp",
         "description": "Carafe filtrante qui réduit le chlore, le calcaire et les impuretés de l'eau du robinet.",
@@ -70,7 +71,13 @@
           "price": "299",
           "priceCurrency": "MAD",
           "availability": "https://schema.org/InStock",
-          "url": "https://osmart-boutique.netlify.app/produits.html"
+          "itemCondition": "https://schema.org/NewCondition",
+          "url": "https://osmart-boutique.netlify.app/produits.html",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": { "@type": "MonetaryAmount", "value": "0", "currency": "MAD" },
+            "shippingDestination": { "@type": "DefinedRegion", "addressCountry": "MA" }
+          }
         }
       }
     ]

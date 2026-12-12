@@ -147,6 +147,12 @@ async function lister(store) {
     lot.forEach((c) => c && commandes.push(publique(c)));
   }
   commandes.sort((a, b) => (b.majLe || "").localeCompare(a.majLe || ""));
+  // Les commandes en attente qui manquent à l'index (passées avant l'arrivée
+  // de l'application livreur) y sont remises, pour que les livreurs les voient.
+  const { blobs: indexees } = await magasin("commandes-actives").list();
+  const dejaLa = new Set(indexees.map((b) => b.key));
+  const manquantes = commandes.filter((c) => ["nouvelle", "confirmee", "expediee"].includes(c.statut) && !dejaLa.has(c.ref));
+  await Promise.all(manquantes.map((c) => indexer(c)));
   return json({ ok: true, commandes, catalogue: catalogue.produits.map((p) => ({ id: p.id, nom: p.nom, prix: p.prix, categorie: p.categorie })) });
 }
 

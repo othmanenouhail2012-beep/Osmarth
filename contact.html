@@ -30,6 +30,9 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script>document.documentElement.classList.add("js");</script>
+  <script src="js/catalogue.js" defer></script>
+  <script src="js/illustrations.js" defer></script>
+  <script src="js/boutique.js" defer></script>
   <script src="js/water-ripple-button.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
@@ -69,6 +72,10 @@
     <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
     <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></symbol>
     <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></symbol>
+    <symbol id="i-panier" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-recherche" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-tri" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></symbol>
+    <symbol id="i-fleche-d" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
   </svg>
   <!-- ===== FIN SPRITE ===== -->
   <!-- ===== EN-TÊTE (identique sur toutes les pages) ===== -->
@@ -90,7 +97,7 @@
       <nav class="nav" id="menu-principal" aria-label="Navigation principale">
         <ul class="nav__liens">
           <li><a class="nav__lien" href="index.html">Accueil</a></li>
-          <li><a class="nav__lien" href="produits.html">Produits</a></li>
+          <li><a class="nav__lien" href="produits.html">Boutique</a></li>
           <li><a class="nav__lien" href="index.html#solution">Comment ça marche</a></li>
           <li><a class="nav__lien" href="index.html#avis">Avis</a></li>
           <li><a class="nav__lien" href="index.html#faq">FAQ</a></li>
@@ -103,6 +110,10 @@
       </nav>
 
       <div class="entete__actions">
+        <button class="entete__panier" type="button" data-panier-ouvrir aria-label="Ouvrir le panier (0 article)">
+          <svg class="ico" aria-hidden="true"><use href="#i-panier"/></svg>
+          <span class="entete__panier-compteur" data-panier-compteur hidden>0</span>
+        </button>
         <a class="btn btn--primaire btn--petit entete__commander" href="contact.html#commande">Commander</a>
         <button class="burger" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
           <span class="burger__barres" aria-hidden="true"><span></span><span></span><span></span></span>
@@ -118,7 +129,7 @@
       <div class="conteneur" style="position:relative">
         <nav class="fil-ariane" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">/</span><span aria-current="page">Contact</span></nav>
         <h1 id="page-titre">Commander <span class="texte-degrade">en 1 minute</span></h1>
-        <p>Remplissez le formulaire&nbsp;: votre commande s'ouvre directement dans WhatsApp, il ne vous reste qu'à l'envoyer. Paiement à la livraison.</p>
+        <p>Vérifiez votre panier et indiquez l'adresse de livraison&nbsp;: votre commande est enregistrée et s'ouvre dans WhatsApp pour confirmation. Paiement à la livraison.</p>
       </div>
       <div class="vagues" aria-hidden="true">
         <div class="vagues__couche vagues__couche--1"></div>
@@ -133,6 +144,24 @@
         <!-- Formulaire de commande : à l'envoi, WhatsApp s'ouvre avec le message pré-rempli (js/main.js) -->
         <form class="formulaire reveal" id="commande" novalidate aria-labelledby="form-titre">
           <h2 id="form-titre">Votre commande</h2>
+
+          <fieldset class="formulaire__bloc">
+            <legend><span class="formulaire__num" aria-hidden="true">1</span>Vos produits</legend>
+            <div class="panier-commande" data-panier-lignes></div>
+            <div class="panier-rapide" data-panier-si-vide hidden>
+              <p>Ajout rapide&nbsp;:</p>
+              <div class="panier-rapide__choix">
+                <button type="button" class="puce puce--ajout" data-ajouter="carafe" data-sans-tiroir>+ Carafe 3,5&nbsp;L · <span data-prix="carafe">299</span>&nbsp;MAD</button>
+                <button type="button" class="puce puce--ajout" data-ajouter="pack" data-sans-tiroir>+ Pack Installation · <span data-prix="pack">499</span>&nbsp;MAD</button>
+                <button type="button" class="puce puce--ajout" data-ajouter="cartouches" data-sans-tiroir>+ 3 cartouches · <span data-prix="cartouches">149</span>&nbsp;MAD</button>
+              </div>
+            </div>
+            <p class="champ__erreur" id="panier-erreur" aria-live="polite"></p>
+            <a class="formulaire__lien-boutique" href="produits.html"><svg class="ico" aria-hidden="true"><use href="#i-panier"/></svg>Ajouter d'autres produits depuis la boutique</a>
+          </fieldset>
+
+          <fieldset class="formulaire__bloc">
+          <legend><span class="formulaire__num" aria-hidden="true">2</span>Livraison</legend>
           <p class="formulaire__intro">Les champs marqués d'un astérisque (*) sont obligatoires.</p>
 
           <div class="champs">
@@ -181,45 +210,30 @@
               </div>
             </div>
 
-            <div class="champs-ligne champs-ligne--produit">
-              <div class="champ">
-                <label for="produit">Produit *</label>
-                <select id="produit" name="produit" required aria-describedby="produit-erreur">
-                  <option value="carafe" selected>Carafe filtrante — 299 MAD</option>
-                  <option value="cartouches">Lot de 3 cartouches — 149 MAD</option>
-                  <option value="pack">Pack Installation — 499 MAD</option>
-                </select>
-                <p class="champ__erreur" id="produit-erreur" aria-live="polite"></p>
-              </div>
-              <div class="champ">
-                <label for="quantite">Quantité *</label>
-                <div class="quantite">
-                  <button type="button" data-quantite="-1" aria-label="Diminuer la quantité">−</button>
-                  <input id="quantite" name="quantite" type="number" inputmode="numeric" min="1" max="20" value="1" required aria-describedby="quantite-erreur">
-                  <button type="button" data-quantite="1" aria-label="Augmenter la quantité">+</button>
-                </div>
-                <p class="champ__erreur" id="quantite-erreur" aria-live="polite"></p>
-              </div>
-            </div>
-
             <div class="champ">
               <label for="remarque">Remarque <span class="facultatif">(facultatif)</span></label>
-              <textarea id="remarque" name="remarque" rows="3" placeholder="Ex. livraison de préférence l'après-midi"></textarea>
+              <textarea id="remarque" name="remarque" rows="3" maxlength="500" placeholder="Ex. livraison de préférence l'après-midi"></textarea>
+            </div>
+            <!-- Piège à robots : champ invisible, laissé vide par les humains -->
+            <div class="champ-piege" aria-hidden="true">
+              <label for="site_web">Ne pas remplir</label>
+              <input id="site_web" name="site_web" type="text" tabindex="-1" autocomplete="off">
             </div>
           </div>
+          </fieldset>
 
-          <div class="recap" aria-live="polite">
-            <div class="recap__ligne"><span>Produit</span><strong id="recap-produit">Carafe filtrante Osmart</strong></div>
-            <div class="recap__ligne"><span>Quantité</span><span id="recap-quantite">1 × 299 MAD</span></div>
+          <div class="recap">
+            <div class="recap__ligne"><span>Articles</span><span data-panier-articles>0 article</span></div>
             <div class="recap__ligne"><span>Livraison</span><span class="recap__gratuit">Gratuite</span></div>
-            <div class="recap__ligne recap__ligne--total"><span>Total à payer à la livraison</span><span id="recap-total">299 MAD</span></div>
+            <div class="recap__ligne recap__ligne--total"><span>Total à payer à la livraison</span><span id="recap-total" data-panier-total>0 MAD</span></div>
           </div>
 
           <button class="ui-water-btn ui-water-btn--bloc" type="submit" data-water data-size="lg">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88m8.41-18.3A11.81 11.81 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.31-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41"/></svg>
-            Commander sur WhatsApp
+            Valider ma commande
           </button>
-          <p class="formulaire__note"><svg class="ico" aria-hidden="true"><use href="#i-bouclier"/></svg>Paiement à la livraison · Aucune donnée bancaire demandée</p>
+          <p class="formulaire__note"><svg class="ico" aria-hidden="true"><use href="#i-bouclier"/></svg>Paiement à la livraison · Aucune donnée bancaire demandée · WhatsApp s'ouvre pour confirmer</p>
+          <p class="formulaire__consentement">Vos coordonnées servent uniquement à traiter et livrer votre commande. Elles sont enregistrées dès que votre nom et votre téléphone sont saisis, pour que nous puissions vous rappeler si la commande n'est pas finalisée. <a href="mentions-legales.html#confidentialite">En savoir plus</a></p>
           <p class="formulaire__statut" role="status"></p>
         </form>
 
@@ -260,8 +274,8 @@
           <div class="carte-contact reveal">
             <h2>Comment ça se passe&nbsp;?</h2>
             <ol class="etapes-commande">
-              <li>Vous remplissez le formulaire ci-contre.</li>
-              <li>WhatsApp s'ouvre avec votre commande déjà rédigée&nbsp;: appuyez sur «&nbsp;Envoyer&nbsp;».</li>
+              <li>Vous choisissez vos produits et remplissez le formulaire.</li>
+              <li>Votre commande reçoit un numéro et WhatsApp s'ouvre avec le récapitulatif&nbsp;: appuyez sur «&nbsp;Envoyer&nbsp;».</li>
               <li>Nous confirmons votre commande et le délai de livraison par message.</li>
               <li>Vous payez en espèces à la réception du colis.</li>
             </ol>
@@ -293,7 +307,7 @@
           <h2 id="pied-nav-titre">Navigation</h2>
           <ul class="pied__liens">
             <li><a href="index.html">Accueil</a></li>
-            <li><a href="produits.html">Produits</a></li>
+            <li><a href="produits.html">Boutique</a></li>
             <li><a href="index.html#solution">Comment ça marche</a></li>
             <li><a href="index.html#avis">Avis</a></li>
             <li><a href="index.html#faq">FAQ</a></li>
@@ -301,11 +315,12 @@
           </ul>
         </nav>
         <div>
-          <h2>Nos produits</h2>
+          <h2>Boutique</h2>
           <ul class="pied__liens">
-            <li><a href="produits.html#carafe">Carafe filtrante</a></li>
+            <li><a href="produits.html#carafes">Carafes &amp; fontaines</a></li>
+            <li><a href="produits.html#packs">Packs économiques</a></li>
             <li><a href="produits.html#cartouches">Cartouches de rechange</a></li>
-            <li><a href="produits.html#pack">Pack installation</a></li>
+            <li><a href="produits.html#quiz">Trouver mon filtre</a></li>
             <li><a href="contact.html#commande">Commander</a></li>
           </ul>
         </div>

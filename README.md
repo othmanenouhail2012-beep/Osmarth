@@ -190,8 +190,8 @@ et `OSMART_LIVREUR_ORIGINE`.
 
 1. Ouvrez <https://search.google.com/search-console> avec votre compte Google.
 2. « Ajouter une propriété » › **Préfixe de l'URL** › `https://osmart-boutique.netlify.app/`.
-3. Choisissez la méthode **Balise HTML** et copiez le code `content="…"`. Il se colle dans
-   `index.html`, à la place de la ligne `google-site-verification` (commentée), puis on republie.
+3. Validation : le fichier `googleee742ccecbe4eada.html` (à la racine du dépôt) est le fichier
+   de vérification donné par Google. **Ne le supprimez pas**, sinon Google retire l'accès.
 4. Touchez « Valider », puis menu **Sitemaps** › ajoutez `sitemap.xml`.
 5. « Inspection de l'URL » › collez l'adresse du site › **Demander l'indexation**.
 
